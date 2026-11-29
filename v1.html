@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Invitation 7 ans</title>
+<meta name="description" content="Invitation d'anniversaire : 7 ans, soirée robots et lasers. Réponds en ligne !">
+<!-- Aperçu WhatsApp / SMS : remplace TON-SITE par l'adresse réelle une fois en ligne -->
+<meta property="og:title" content="Invitation : anniversaire 7 ans">
+<meta property="og:description" content="Lasers, casques et piste de danse. Clique pour répondre !">
+<meta property="og:image" content="https://yoannfradin-sudo.github.io/Jules7ans/assets/affiche.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05040f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Exo+2:wght@400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : fête d'enfant, ton joyeux mais "robot" — consoles, transmissions, missions.
+   IDEA   : la piste de danse d'un concert électro : console de démarrage, lasers, dalles LED, égaliseur.
+   PICTURE: l'affiche fournie, en hologramme incliné qui pulse au rythme.
+   COLOUR : nuit violette #05040f, néon cyan #38d9ff, magenta #ff3df0, violet #7b4dff (repris de l'affiche).
+   TYPE   : Orbitron (titres, chiffres), Exo 2 (texte), Share Tech Mono (console). */
+:root{color-scheme:dark;--bg:#05040f;--ink:#eef0ff;--dim:#aaa6d8;--cyan:#38d9ff;--mag:#ff3df0;--vio:#7b4dff;--panel:rgba(14,11,44,.72);--line:rgba(130,110,255,.38);--beat:0;--rx:0deg;--ry:0deg}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font:17px/1.55 "Exo 2",system-ui,sans-serif;overflow-x:clip;
+  background:radial-gradient(ellipse 80% 60% at 75% 0%,#2b0f63 0,transparent 65%),radial-gradient(ellipse 60% 50% at 0% 45%,#0b2c74aa 0,transparent 60%),var(--bg)}
+body.locked{overflow:hidden}
+a{color:var(--cyan)}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-3}
+.lasers{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.lasers i{position:absolute;bottom:-8vh;width:3px;height:150vh;transform-origin:50% 100%;
+  background:linear-gradient(to top,var(--c),transparent 85%);filter:drop-shadow(0 0 6px var(--c));
+  mix-blend-mode:screen;opacity:calc(.18 + var(--beat)*.55);animation:sweep var(--t) ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(var(--a))}to{transform:rotate(var(--b))}}
+
+/* ---------- console de démarrage ---------- */
+#boot{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#020108;padding:24px;transition:opacity .7s,transform .7s}
+#boot::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
+#boot.off{opacity:0;transform:scale(1.08);pointer-events:none}
+.boot-in{width:min(560px,100%);display:grid;gap:22px;justify-items:center}
+#bootlog{margin:0;width:100%;min-height:9.5em;font:15px/1.6 "Share Tech Mono",monospace;color:var(--cyan);text-shadow:0 0 8px rgba(56,217,255,.6);white-space:pre-wrap}
+.bar{width:100%;height:6px;border-radius:3px;background:#140f3a;overflow:hidden}
+.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--mag));box-shadow:0 0 12px var(--mag);transition:width .35s}
+.power{width:132px;height:132px;border-radius:50%;border:2px solid var(--cyan);background:radial-gradient(circle,#13104a,#05040f 70%);color:var(--ink);
+  display:grid;place-items:center;align-content:center;gap:6px;font:800 15px "Orbitron",sans-serif;cursor:pointer;box-shadow:0 0 18px rgba(56,217,255,.45),inset 0 0 18px rgba(56,217,255,.25);transition:transform .2s,box-shadow .2s}
+.power svg{width:40px;height:40px}
+.power:disabled{opacity:.3;cursor:wait}
+.power:not(:disabled){animation:pulse 1.6s ease-in-out infinite}
+.power:hover:not(:disabled){transform:scale(1.06);box-shadow:0 0 34px var(--mag),inset 0 0 24px rgba(255,61,240,.4)}
+.power:focus-visible{outline:3px solid var(--mag);outline-offset:6px}
+@keyframes pulse{50%{box-shadow:0 0 40px var(--cyan),inset 0 0 30px rgba(56,217,255,.45)}}
+.hint{margin:0;color:var(--dim);font-size:14px}
+
+/* ---------- en-tête ---------- */
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:16px;padding:10px max(4vw,14px);padding-top:max(10px,env(safe-area-inset-top));
+  background:linear-gradient(to bottom,rgba(5,4,15,.9),rgba(5,4,15,.55));backdrop-filter:blur(8px);border-bottom:1px solid rgba(130,110,255,.2)}
+.brand{font:900 18px "Orbitron",sans-serif;color:var(--ink);text-decoration:none;text-shadow:0 0 10px var(--mag)}
+.top nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.top nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600}
+.top nav a:hover,.top nav a:focus-visible{background:rgba(123,77,255,.25);outline:none}
+.sound{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#0c0a26;color:var(--cyan);display:grid;place-items:center;cursor:pointer}
+.sound svg{width:22px;height:22px}
+.sound[aria-pressed=false]{color:var(--dim)}
+.sound:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+h2{font:800 clamp(26px,3.6vw,40px)/1.1 "Orbitron",sans-serif;margin:0 0 28px;text-wrap:balance;text-align:center;text-shadow:0 0 18px rgba(123,77,255,.8)}
+h3{font:800 17px "Orbitron",sans-serif;margin:0 0 10px;color:var(--cyan)}
+
+/* ---------- héros ---------- */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center;max-width:1240px;margin:0 auto;padding-top:96px}
+.poster-wrap{perspective:1100px;display:grid;justify-items:center}
+.poster{position:relative;margin:0;width:min(100%,430px);aspect-ratio:2/3;border-radius:16px;overflow:hidden;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out;
+  box-shadow:0 0 0 1px rgba(255,255,255,.14),0 0 calc(26px + var(--beat)*46px) rgba(255,61,240,.55),0 30px 60px rgba(0,0,0,.6)}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.poster .shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.16) 48%,transparent 60%);background-size:250% 100%;animation:shine 6s linear infinite;mix-blend-mode:screen}
+@keyframes shine{from{background-position:120% 0}to{background-position:-130% 0}}
+.hero-txt{display:grid;gap:22px}
+.kicker{margin:0;color:var(--mag);font-weight:600}
+h1{font:900 clamp(34px,5.4vw,60px)/1.05 "Orbitron",sans-serif;margin:0;text-wrap:balance}
+.seven{display:inline-block;font-size:1.55em;line-height:.9;color:#fff;
+  text-shadow:0 0 4px #fff,0 0 14px var(--mag),0 0 34px var(--mag),0 0 calc(18px + var(--beat)*60px) var(--cyan)}
+body.live .seven{animation:flick 2.4s steps(1) 1}
+@keyframes flick{0%{opacity:.15}4%{opacity:1}8%{opacity:.15}11%{opacity:1}14%{opacity:.2}20%{opacity:1}30%{opacity:.35}34%,100%{opacity:1}}
+.lead{margin:0;color:var(--dim);font-size:clamp(17px,1.6vw,19px);max-width:34em}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.facts li{display:grid;grid-template-columns:6.5em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid rgba(130,110,255,.22)}
+.facts b{color:var(--cyan);font-weight:600}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cell{background:rgba(11,9,36,.8);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.cell b{display:block;font:800 clamp(24px,3.4vw,38px)/1 "Orbitron",sans-serif;color:var(--cyan);text-shadow:0 0 12px rgba(56,217,255,.7);font-variant-numeric:tabular-nums}
+.cell span{font-size:13px;color:var(--dim)}
+.jj{grid-column:1/-1;margin:0;font:800 26px "Orbitron",sans-serif;color:var(--mag);text-align:center;text-shadow:0 0 16px var(--mag)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:12px;font:800 16px "Orbitron",sans-serif;
+  color:#fff;text-decoration:none;cursor:pointer;border:2px solid transparent;
+  background:linear-gradient(#0d0a2c,#0d0a2c) padding-box,linear-gradient(90deg,var(--cyan),var(--mag)) border-box;box-shadow:0 0 18px rgba(255,61,240,.35);transition:box-shadow .2s,transform .2s}
+.btn:hover{box-shadow:0 0 30px rgba(56,217,255,.7);transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn.ghost{font-size:14px;min-height:44px;padding:10px 18px;box-shadow:none}
+.hero .btn{justify-self:start}
+
+/* ---------- égaliseur ---------- */
+.eq{height:84px;display:flex;align-items:flex-end;gap:3px;padding:0 max(5vw,16px);max-width:1240px;margin:0 auto}
+.eq i{flex:1;height:100%;border-radius:3px 3px 0 0;background:linear-gradient(to top,var(--cyan),var(--vio) 55%,var(--mag));transform-origin:50% 100%;transform:scaleY(.08);box-shadow:0 0 10px rgba(123,77,255,.5)}
+
+/* ---------- infos ---------- */
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;max-width:1240px;margin:0 auto}
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 22px 22px;display:grid;gap:10px;align-content:start}
+.panel::before,.form-box::before{content:"";position:absolute;top:10px;left:18px;width:46px;height:7px;background:repeating-linear-gradient(115deg,var(--cyan) 0 5px,transparent 5px 11px)}
+.panel p{margin:0}
+.panel ul{margin:0;padding-left:1.1em}
+.panel li{margin:4px 0}
+.panel .btn{justify-self:start;margin-top:6px}
+.sub{color:var(--dim)}
+
+/* ---------- bande-annonce ---------- */
+.teaser video{display:block;width:min(100%,960px);margin:0 auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 0 40px rgba(123,77,255,.45);background:#000}
+
+/* ---------- dalles LED ---------- */
+.floor{perspective:520px;height:150px;overflow:hidden;margin-top:10px}
+.floor div{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;width:130%;margin-left:-15%;transform:rotateX(62deg);transform-origin:50% 0}
+.floor b{aspect-ratio:1.6;border-radius:4px;background:#120e36;border:1px solid #241c66;transition:background .45s,box-shadow .45s}
+.floor b.c{background:var(--cyan);box-shadow:0 0 22px var(--cyan)}
+.floor b.m{background:var(--mag);box-shadow:0 0 22px var(--mag)}
+.floor b.v{background:var(--vio);box-shadow:0 0 22px var(--vio)}
+
+/* ---------- réponse ---------- */
+.rsvp{max-width:700px;margin:0 auto;position:relative}
+.form-box{position:relative;padding:34px clamp(18px,4vw,34px) 28px;border-radius:16px;border:2px solid transparent;
+  background:linear-gradient(rgba(10,8,34,.92),rgba(10,8,34,.92)) padding-box,linear-gradient(90deg,var(--cyan),var(--vio),var(--mag)) border-box;box-shadow:0 0 34px rgba(123,77,255,.35)}
+form{display:grid;gap:18px}
+fieldset{border:0;margin:0;padding:0}
+legend{font:800 18px "Orbitron",sans-serif;margin-bottom:12px}
+.choice div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0}
+.opt span{display:grid;place-items:center;min-height:64px;padding:10px;border-radius:12px;border:1px solid var(--line);background:#0a0920;font:800 15px "Orbitron",sans-serif;text-align:center;transition:all .2s}
+.opt.yes input:checked+span{background:rgba(56,217,255,.18);border-color:var(--cyan);box-shadow:0 0 22px rgba(56,217,255,.55);color:#fff}
+.opt.no input:checked+span{background:rgba(255,61,240,.14);border-color:var(--mag);box-shadow:0 0 18px rgba(255,61,240,.4)}
+.opt input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.fld{display:grid;gap:6px}
+.fld>span{font-weight:600;color:var(--dim)}
+input[type=text],input[type=tel],input[type=number],textarea{width:100%;font:16px "Exo 2",sans-serif;color:var(--ink);background:#08071c;border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+textarea{resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(56,217,255,.25)}
+.step{display:grid;grid-template-columns:48px 90px 48px;gap:8px}
+.step button{border-radius:10px;border:1px solid var(--line);background:#120e36;color:var(--ink);font:800 22px "Orbitron",sans-serif;cursor:pointer}
+.step button:focus-visible{outline:2px solid var(--cyan)}
+.step input{text-align:center;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button{-webkit-appearance:none}
+.yes-only{display:grid;gap:18px}
+.err{margin:0;color:#ffb3f5;background:rgba(255,61,240,.1);border:1px solid rgba(255,61,240,.4);border-radius:10px;padding:10px 14px}
+form .btn{width:100%;font-size:17px;min-height:56px}
+.tx{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:16px;border-radius:16px;background:rgba(5,4,15,.94);font:800 18px "Orbitron",sans-serif;color:var(--cyan);text-align:center;padding:20px}
+.tx .bar{width:min(320px,80%)}
+.tx .bar span{animation:load 1.4s ease-in-out forwards}
+@keyframes load{from{width:0}to{width:100%}}
+.done{text-align:center;display:grid;gap:14px;justify-items:center}
+.done .big{margin:0;font:900 clamp(30px,5vw,46px)/1.1 "Orbitron",sans-serif;text-shadow:0 0 22px var(--mag),0 0 6px #fff}
+.done p{margin:0}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+footer{text-align:center;color:var(--dim);font-size:15px;padding:30px 16px calc(40px + env(safe-area-inset-bottom))}
+footer p{margin:4px 0}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:84px;min-height:0}
+  .poster{width:min(82vw,400px)}
+  .hero .btn{justify-self:stretch}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .top nav a{padding:10px 8px;font-size:15px}
+  .brand{font-size:15px}
+  .facts li{grid-template-columns:5.5em 1fr}
+  .count{gap:6px}
+  .choice div{grid-template-columns:1fr}
+  .floor{height:100px}
+  .eq{height:60px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body class="locked">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="lasers" aria-hidden="true">
+  <i style="left:8%;--c:var(--cyan);--a:-28deg;--b:18deg;--t:7s"></i>
+  <i style="left:22%;--c:var(--mag);--a:24deg;--b:-14deg;--t:9s"></i>
+  <i style="left:40%;--c:var(--vio);--a:-16deg;--b:30deg;--t:8s"></i>
+  <i style="left:60%;--c:var(--cyan);--a:20deg;--b:-26deg;--t:10s"></i>
+  <i style="left:78%;--c:var(--mag);--a:-30deg;--b:12deg;--t:7.5s"></i>
+  <i style="left:92%;--c:var(--cyan);--a:14deg;--b:-32deg;--t:8.5s"></i>
+</div>
+
+<div id="boot" role="dialog" aria-modal="true" aria-label="Démarrage de l'invitation">
+  <div class="boot-in">
+    <pre id="bootlog" aria-live="polite"></pre>
+    <div class="bar"><span id="bootbar"></span></div>
+    <button id="power" class="power" disabled aria-label="Entrer dans l'invitation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>
+      <span>Entrer</span>
+    </button>
+    <p class="hint">Monte le son avant d'entrer</p>
+  </div>
+</div>
+
+<header class="top">
+  <a class="brand" href="#top">7 ans</a>
+  <nav aria-label="Sections"><a href="#infos">Infos</a><a href="#teaser" id="nav-teaser" hidden>Vidéo</a><a href="#reponse">Répondre</a></nav>
+  <button id="sound" class="sound" aria-pressed="true" aria-label="Couper la musique" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+  </button>
+</header>
+
+<main id="top">
+  <section class="hero band">
+    <div class="poster-wrap" id="pw">
+      <figure class="poster"><img src="assets/affiche.jpg" alt="Affiche de l'invitation d'anniversaire" width="1024" height="1536"><span class="shine"></span></figure>
+    </div>
+    <div class="hero-txt">
+      <p class="kicker">Invitation officielle — piste de danse ouverte</p>
+      <h1><span id="h-prenom">Prénom</span> fête ses <span class="seven">7</span> ans</h1>
+      <p class="lead" id="lead">Lasers, casques de robots et piste lumineuse : viens danser avec nous pour un anniversaire 100 % électro.</p>
+      <ul class="facts">
+        <li><b>Date</b><span id="f-date"></span></li>
+        <li><b>Horaires</b><span id="f-heure"></span></li>
+        <li><b>Lieu</b><span id="f-lieu"></span></li>
+      </ul>
+      <div class="count" id="count" aria-label="Compte à rebours">
+        <div class="cell"><b id="c-j">00</b><span>jours</span></div>
+        <div class="cell"><b id="c-h">00</b><span>heures</span></div>
+        <div class="cell"><b id="c-m">00</b><span>minutes</span></div>
+        <div class="cell"><b id="c-s">00</b><span>secondes</span></div>
+      </div>
+      <a class="btn" href="#reponse">Répondre à l'invitation</a>
+    </div>
+  </section>
+
+  <div class="eq" id="eq" aria-hidden="true"></div>
+
+  <section id="infos" class="band">
+    <h2>Les infos de la mission</h2>
+    <div class="panels">
+      <article class="panel"><h3>Quand</h3><p id="i-quand"></p><p class="sub" id="i-heure"></p><button class="btn ghost" id="ics" type="button">Ajouter à mon agenda</button></article>
+      <article class="panel"><h3>Où</h3><p id="i-lieu"></p><p class="sub" id="i-adr"></p><a class="btn ghost" id="map" target="_blank" rel="noopener">Ouvrir le plan</a></article>
+      <article class="panel"><h3>Au programme</h3><ul id="i-prog"></ul></article>
+      <article class="panel"><h3>À prévoir</h3><ul id="i-prev"></ul></article>
+    </div>
+  </section>
+
+  <section id="teaser" class="band teaser" hidden>
+    <h2>Bande-annonce</h2>
+    <video id="vid" muted loop playsinline controls preload="metadata"></video>
+  </section>
+
+  <div class="floor" aria-hidden="true"><div id="floor"></div></div>
+
+  <section id="reponse" class="band rsvp">
+    <h2>Réponds avant le <span id="r-avant"></span></h2>
+    <div class="form-box">
+      <form name="rsvp" id="form" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="rsvp">
+        <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+        <fieldset class="choice">
+          <legend>Tu viens ?</legend>
+          <div>
+            <label class="opt yes"><input type="radio" name="presence" value="oui" required><span>Je serai là</span></label>
+            <label class="opt no"><input type="radio" name="presence" value="non"><span>Je ne pourrai pas venir</span></label>
+          </div>
+        </fieldset>
+        <label class="fld"><span>Prénom de l'enfant invité</span><input type="text" name="enfant" required autocomplete="off"></label>
+        <label class="fld"><span>Téléphone du parent</span><input type="tel" name="telephone" autocomplete="tel"></label>
+        <div class="yes-only" id="yes-only">
+          <label class="fld"><span>Allergies ou régime alimentaire</span><input type="text" name="allergies" placeholder="Aucune"></label>
+        </div>
+        <label class="fld"><span id="msg-l">Un petit message ?</span><textarea name="message" rows="3"></textarea></label>
+        <p class="err" id="err" role="alert" hidden></p>
+        <button class="btn" type="submit">Envoyer ma réponse</button>
+      </form>
+      <div class="done" id="done" hidden>
+        <p class="big" id="done-t">Message reçu</p>
+        <p id="done-txt"></p>
+        <button class="btn ghost" id="again" type="button">Modifier ma réponse</button>
+      </div>
+      <div class="tx" id="tx" hidden><span>Transmission en cours…</span><div class="bar"><span></span></div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Une question ? <span id="ct"></span></p>
+  <p class="sub">Robots bienvenus. Danse obligatoire.</p>
+</footer>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+{
+/* ======================= À PERSONNALISER ======================= */
+const CONFIG = {
+  prenom: "Jules",                       // prénom de l'enfant qui fête ses 7 ans
+  date: "2026-12-19T14:30",               // début de la fête (AAAA-MM-JJTHH:MM)
+  fin: "17:00",                           // heure de fin
+  lieu: "Chez Jules",
+  adresse: "Hauteville les dijon",
+  reponseAvant: "12 décembre",
+  contactNom: "Les parents",
+  contactTel: "06 00 00 00 00",
+  programme: ["Accueil des robots et goûter", "Boum lumineuse et jeux musicaux", "Gâteau et bougies"],
+  aPrevoir: ["Des vêtements noirs ou brillants", "Des lunettes de soleil si tu en as", "Ton meilleur pas de danse"],
+  musique: "assets/musique.mp3",          // dépose ton fichier ici (mp3 ou m4a)
+  musiqueDebut: 0,                        // démarrer la musique à X secondes (ex. 32 pour partir sur le refrain)
+  volume: 0.8,
+  bpm: 123,                               // tempo utilisé pour l'animation si l'analyse audio n'est pas dispo
+  video: "assets/teaser.mp4",             // optionnel : ta vidéo IA, la section apparaît si le fichier existe
+  rsvp: "formspree",                      // "formspree" (GitHub Pages, recommandé), "sheets" (Google Sheets), "netlify" ou "mailto"
+  formspree: "https://formspree.io/f/mzerqnlz", // mode "formspree" : colle ici l'adresse donnée par formspree.io
+  sheets: "",                             // mode "sheets" : adresse de l'application web Google Apps Script (…/exec)
+  email: ""                               // utilisé seulement en mode "mailto"
+};
+/* =============================================================== */
+
+const $ = s => document.querySelector(s);
+const root = document.documentElement;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const txt = (s, v) => { const el = $(s); if (el) el.textContent = v; };
+const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+
+/* ---------- contenu ---------- */
+const start = new Date(CONFIG.date);
+const [fh, fm] = CONFIG.fin.split(":").map(Number);
+const end = new Date(start); end.setHours(fh, fm || 0, 0, 0);
+const hm = d => d.getHours() + "h" + String(d.getMinutes()).padStart(2, "0");
+const longDate = start.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const horaires = hm(start) + " – " + hm(end);
+document.title = CONFIG.prenom + " fête ses 7 ans";
+txt("#h-prenom", CONFIG.prenom); txt("#f-date", longDate); txt("#f-heure", horaires); txt("#f-lieu", CONFIG.lieu);
+txt("#i-quand", longDate); txt("#i-heure", horaires); txt("#i-lieu", CONFIG.lieu); txt("#i-adr", CONFIG.adresse);
+txt("#r-avant", CONFIG.reponseAvant); txt("#msg-l", "Un petit message pour " + CONFIG.prenom + " ?");
+txt("#ct", CONFIG.contactNom + " — " + CONFIG.contactTel);
+$("#map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.adresse);
+const fillList = (sel, arr) => { const ul = $(sel); arr.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); }); };
+fillList("#i-prog", CONFIG.programme); fillList("#i-prev", CONFIG.aPrevoir);
+
+/* ---------- compte à rebours ---------- */
+let cdTimer;
+function tick(){
+  const ms = start - Date.now();
+  if (ms <= 0) { const c = $("#count"); c.textContent = ""; const p = document.createElement("p"); p.className = "jj"; p.textContent = end > Date.now() ? "C'est maintenant !" : "Merci d'être venus !"; c.appendChild(p); clearInterval(cdTimer); return; }
+  const s = Math.floor(ms / 1000), p2 = n => String(n).padStart(2, "0");
+  txt("#c-j", p2(Math.floor(s / 86400))); txt("#c-h", p2(Math.floor(s / 3600) % 24)); txt("#c-m", p2(Math.floor(s / 60) % 60)); txt("#c-s", p2(s % 60));
+}
+tick(); cdTimer = setInterval(tick, 1000);
+
+/* ---------- égaliseur et dalles ---------- */
+const NB = innerWidth < 600 ? 24 : 40, eq = $("#eq"), bars = [];
+for (let i = 0; i < NB; i++) { const b = document.createElement("i"); eq.appendChild(b); bars.push(b); }
+const floor = $("#floor"), tiles = [];
+for (let i = 0; i < 36; i++) { const t = document.createElement("b"); floor.appendChild(t); tiles.push(t); }
+function flashFloor(){
+  tiles.forEach(t => t.className = "");
+  for (let k = 0; k < 7; k++) tiles[Math.floor(Math.random() * tiles.length)].className = "cmv"[Math.floor(Math.random() * 3)];
+}
+
+/* ---------- ciel étoilé ---------- */
+const sky = $("#sky"), sx = sky.getContext("2d");
+let W = 0, H = 0, stars = [];
+function sizeSky(){
+  const dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  sky.width = W * dpr; sky.height = H * dpr; sx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  stars = Array.from({ length: Math.round(W * H / 6000) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.4 + .2, p: Math.random() * 6.28, v: Math.random() * .15 + .03 }));
+  drawSky(0);
+}
+function drawSky(t){
+  sx.clearRect(0, 0, W, H);
+  for (const s of stars) {
+    if (!reduce) { s.y += s.v; if (s.y > H) s.y = 0; }
+    sx.globalAlpha = .35 + .65 * Math.abs(Math.sin(s.p + t / 900));
+    sx.fillStyle = s.r > 1.2 ? "#ffd6fb" : "#cfe9ff";
+    sx.beginPath(); sx.arc(s.x, s.y, s.r, 0, 6.283); sx.fill();
+  }
+  sx.globalAlpha = 1;
+}
+addEventListener("resize", sizeSky); sizeSky();
+
+/* ---------- audio ---------- */
+const sound = $("#sound");
+let audio = null, actx = null, an = null, gain = null, freq = null, playing = false, wasPlaying = false;
+function startAudio(){
+  audio = new Audio(); audio.loop = true; audio.preload = "auto";
+  audio.addEventListener("loadedmetadata", () => { if (CONFIG.musiqueDebut) { try { audio.currentTime = CONFIG.musiqueDebut; } catch(e){} } }, { once: true });
+  audio.src = CONFIG.musique;
+  if (location.protocol.startsWith("http")) {
+    try {
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      const src = actx.createMediaElementSource(audio);
+      an = actx.createAnalyser(); an.fftSize = 128; an.smoothingTimeConstant = .78;
+      gain = actx.createGain(); gain.gain.value = 0;
+      src.connect(an); an.connect(gain); gain.connect(actx.destination);
+      freq = new Uint8Array(an.frequencyBinCount);
+      actx.resume();
+    } catch(e) { an = null; gain = null; }
+  }
+  audio.play().then(() => {
+    playing = true; sound.hidden = false; setSoundUI();
+    if (gain) gain.gain.linearRampToValueAtTime(CONFIG.volume, actx.currentTime + 2.5);
+    else audio.volume = CONFIG.volume;
+  }).catch(() => { audio = null; });   // pas de fichier musique : le site reste animé sans son
+}
+function setSoundUI(){ sound.setAttribute("aria-pressed", String(playing)); sound.setAttribute("aria-label", playing ? "Couper la musique" : "Remettre la musique"); $("#wave").style.opacity = playing ? 1 : .15; }
+sound.addEventListener("click", () => {
+  if (!audio) return;
+  if (playing) { audio.pause(); playing = false; } else { if (actx) actx.resume(); audio.play().catch(() => {}); playing = true; }
+  setSoundUI();
+});
+document.addEventListener("visibilitychange", () => {
+  if (!audio) return;
+  if (document.hidden) { wasPlaying = playing; if (playing) { audio.pause(); playing = false; } }
+  else if (wasPlaying) { audio.play().then(() => { playing = true; setSoundUI(); }).catch(() => {}); }
+});
+
+/* ---------- boucle d'animation ---------- */
+let lastBeat = 0, prevB = 0, avgBass = .3;
+function frame(t){
+  let b = 0;
+  if (an && playing) an.getByteFrequencyData(freq);
+  if (an && playing && freq.some(v => v > 0)) {
+    const bass = (freq[1] + freq[2] + freq[3] + freq[4]) / 1020;
+    avgBass = avgBass * .96 + bass * .04;
+    b = Math.max(0, Math.min(1, (bass - avgBass * .85) * 4));
+    for (let i = 0; i < NB; i++) { const v = freq[Math.floor(2 + i * (freq.length - 10) / NB)] / 255; bars[i].style.transform = "scaleY(" + Math.max(.05, v * v * 1.1).toFixed(3) + ")"; }
+    if (bass > avgBass * 1.18 && t - lastBeat > 280) { lastBeat = t; flashFloor(); }
+  } else {
+    const per = 60000 / CONFIG.bpm, ph = (t % per) / per, amp = playing ? 1 : .45;
+    b = Math.pow(1 - ph, 3) * amp;
+    if (ph < prevB) flashFloor();
+    prevB = ph;
+    for (let i = 0; i < NB; i++) { const v = (.25 + .35 * Math.abs(Math.sin(t / 380 + i * .55)) + .3 * Math.abs(Math.sin(t / 170 + i * 1.7))) * (.5 + b * .6) * amp; bars[i].style.transform = "scaleY(" + Math.min(1, v).toFixed(3) + ")"; }
+  }
+  root.style.setProperty("--beat", b.toFixed(3));
+  drawSky(t);
+  requestAnimationFrame(frame);
+}
+if (!reduce) requestAnimationFrame(frame); else { flashFloor(); bars.forEach((x, i) => x.style.transform = "scaleY(" + (.2 + .5 * Math.abs(Math.sin(i))).toFixed(2) + ")"); }
+
+/* ---------- console de démarrage ---------- */
+const boot = $("#boot"), power = $("#power");
+const lines = ["> Initialisation du système…", "> Calibrage des lasers ........ OK", "> Allumage de la piste LED ..... OK", "> Invitation détectée : " + CONFIG.prenom + ", 7 ans", "> Prêt. Appuie sur le bouton."];
+function runBoot(){
+  const log = $("#bootlog"), bar = $("#bootbar");
+  if (reduce) { log.textContent = lines.join("\n"); bar.style.width = "100%"; power.disabled = false; power.focus(); return; }
+  let li = 0, ci = 0, out = "";
+  (function type(){
+    if (li >= lines.length) { power.disabled = false; power.focus(); return; }
+    out += lines[li][ci++] || ""; log.textContent = out + "▌";
+    if (ci > lines[li].length) { out += "\n"; li++; ci = 0; bar.style.width = (li / lines.length * 100) + "%"; setTimeout(type, 260); }
+    else setTimeout(type, 18);
+  })();
+}
+power.addEventListener("click", () => {
+  startAudio();
+  boot.classList.add("off"); document.body.classList.remove("locked"); document.body.classList.add("live");
+  setTimeout(() => boot.remove(), 750);
+});
+runBoot();
+
+/* ---------- affiche en hologramme ---------- */
+const pw = $("#pw");
+if (!reduce && matchMedia("(hover: hover)").matches) {
+  pw.addEventListener("pointermove", e => { const r = pw.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; root.style.setProperty("--ry", (x * 14).toFixed(2) + "deg"); root.style.setProperty("--rx", (-y * 12).toFixed(2) + "deg"); });
+  pw.addEventListener("pointerleave", () => { root.style.setProperty("--rx", "0deg"); root.style.setProperty("--ry", "0deg"); });
+}
+
+/* ---------- vidéo optionnelle ---------- */
+const vid = $("#vid");
+vid.addEventListener("loadeddata", () => { $("#teaser").hidden = false; $("#nav-teaser").hidden = false; if (!reduce) vid.play().catch(() => {}); }, { once: true });
+vid.src = CONFIG.video;
+
+/* ---------- agenda (.ics) ---------- */
+$("#ics").addEventListener("click", () => {
+  const f = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0") + "T" + String(d.getHours()).padStart(2, "0") + String(d.getMinutes()).padStart(2, "0") + "00";
+  const esc = s => String(s).replace(/([,;\\])/g, "\\$1");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//invitation7ans//FR", "BEGIN:VEVENT", "UID:" + f(start) + "-7ans@invitation", "DTSTAMP:" + f(new Date()),
+    "DTSTART:" + f(start), "DTEND:" + f(end), "SUMMARY:" + esc("Anniversaire de " + CONFIG.prenom + " (7 ans)"), "LOCATION:" + esc(CONFIG.lieu + ", " + CONFIG.adresse), "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "anniversaire-7-ans.ics";
+  document.body.appendChild(a); a.click(); a.remove();
+});
+
+/* ---------- formulaire de réponse ---------- */
+const form = $("#form"), yesOnly = $("#yes-only"), err = $("#err"), tx = $("#tx"), done = $("#done");
+form.addEventListener("change", e => { if (e.target.name === "presence") yesOnly.hidden = e.target.value === "non"; });
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+function showDone(r, fresh){
+  form.hidden = true; done.hidden = false;
+  const oui = r.presence === "oui";
+  txt("#done-t", oui ? "Message reçu" : "Réponse enregistrée");
+  txt("#done-txt", oui ? r.enfant + " est sur la liste des danseurs ! Rendez-vous le " + longDate + " à " + hm(start) + "."
+                       : "Dommage pour " + r.enfant + ", merci d'avoir prévenu " + CONFIG.prenom + " !");
+  if (fresh && oui) burst();
+}
+form.addEventListener("submit", async e => {
+  e.preventDefault(); err.hidden = true;
+  if (!form.reportValidity()) return;
+  const fd = new FormData(form);
+  if (fd.get("presence") === "non") fd.set("allergies", "");
+  const r = { presence: fd.get("presence"), enfant: fd.get("enfant").trim() };
+  tx.hidden = false;
+  try {
+    if (CONFIG.rsvp === "mailto") {
+      const body = [...fd.entries()].filter(([k]) => !["form-name", "bot-field"].includes(k)).map(([k, v]) => k + " : " + v).join("\n");
+      location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Réponse anniversaire — " + r.enfant) + "&body=" + encodeURIComponent(body);
+      await wait(1400);
+    } else if (CONFIG.rsvp === "formspree" || CONFIG.rsvp === "sheets") {
+      if (fd.get("bot-field")) throw new Error("bot");          // champ piège anti-robots rempli : on n'envoie rien
+      fd.delete("bot-field"); fd.delete("form-name");
+      fd.set("date_reponse", new Date().toLocaleString("fr-FR"));
+      if (CONFIG.rsvp === "formspree") {
+        fd.set("_subject", "Anniversaire " + CONFIG.prenom + " : " + r.enfant + (r.presence === "oui" ? " vient" : " ne vient pas"));
+        const [res] = await Promise.all([fetch(CONFIG.formspree, { method: "POST", headers: { Accept: "application/json" }, body: fd }), wait(1400)]);
+        if (!res.ok) throw new Error(res.status);
+      } else {
+        // Google Apps Script ne renvoie pas de réponse lisible depuis un autre site : l'envoi part en "no-cors"
+        await Promise.all([fetch(CONFIG.sheets, { method: "POST", mode: "no-cors", body: new URLSearchParams(fd) }), wait(1400)]);
+      }
+    } else {
+      const [res] = await Promise.all([fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fd).toString() }), wait(1400)]);
+      if (!res.ok) throw new Error(res.status);
+    }
+    store.set("rsvp7", r); tx.hidden = true; showDone(r, true);
+  } catch(x) {
+    tx.hidden = true; err.hidden = false;
+    err.textContent = "L'envoi n'a pas fonctionné. Réessaie dans un instant, ou préviens directement " + CONFIG.contactNom + " au " + CONFIG.contactTel + ".";
+  }
+});
+$("#again").addEventListener("click", () => { done.hidden = true; form.hidden = false; form.elements.enfant.focus(); });
+const saved = store.get("rsvp7");
+if (saved && saved.enfant) showDone(saved, false);
+
+/* ---------- confettis néon ---------- */
+const fx = $("#fx"), fc = fx.getContext("2d");
+function burst(){
+  if (reduce) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2); fx.width = innerWidth * dpr; fx.height = innerHeight * dpr; fc.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cols = ["#38d9ff", "#ff3df0", "#7b4dff", "#ffffff"], ox = innerWidth / 2, oy = innerHeight * .6;
+  const ps = Array.from({ length: 140 }, () => { const a = Math.random() * 6.283, v = 4 + Math.random() * 9; return { x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6, s: 3 + Math.random() * 5, c: cols[Math.floor(Math.random() * 4)], r: Math.random() * 6 }; });
+  const t0 = performance.now();
+  (function step(t){
+    const k = (t - t0) / 1900; fc.clearRect(0, 0, innerWidth, innerHeight);
+    if (k >= 1) return;
+    fc.globalAlpha = 1 - k;
+    for (const p of ps) { p.vy += .32; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += .15; fc.save(); fc.translate(p.x, p.y); fc.rotate(p.r); fc.fillStyle = p.c; fc.shadowColor = p.c; fc.shadowBlur = 10; fc.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); fc.restore(); }
+    requestAnimationFrame(step);
+  })(t0);
+}
+}
+</script>
+</body>
+</html>
