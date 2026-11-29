@@ -451,7 +451,7 @@ const CONFIG = {
   adresse: "Hauteville les dijon",
   reponseAvant: "12 décembre",
   contactNom: "Les parents",
-  contactTel: "Numéro de téléphone sur l'invitation",
+  contactTel: "",                         // laisse vide pour renvoyer au numéro indiqué sur l'invitation papier
   programme: ["Accueil des robots et goûter", "Boum lumineuse et jeux musicaux", "Gâteau et bougies"],
   aPrevoir: ["Des vêtements noirs ou brillants", "Des lunettes de soleil si tu en as", "Ton meilleur pas de danse"],
   musique: "assets/musique.mp3",          // dépose ton fichier ici (mp3 ou m4a)
@@ -483,7 +483,8 @@ document.title = CONFIG.prenom + " fête ses 7 ans";
 txt("#h-prenom", CONFIG.prenom); txt("#f-date", longDate); txt("#f-heure", horaires); txt("#f-lieu", CONFIG.lieu);
 txt("#i-quand", longDate); txt("#i-heure", horaires); txt("#i-lieu", CONFIG.lieu); txt("#i-adr", CONFIG.adresse);
 txt("#r-avant", CONFIG.reponseAvant); txt("#msg-l", "Un petit message pour " + CONFIG.prenom + " ?");
-txt("#ct", CONFIG.contactNom + " — " + CONFIG.contactTel);
+const joindre = CONFIG.contactTel ? CONFIG.contactNom + " au " + CONFIG.contactTel : "nous au numéro indiqué sur l'invitation papier";
+txt("#ct", CONFIG.contactTel ? "Appelle " + joindre + "." : "Appelle-nous au numéro indiqué sur l'invitation papier.");
 $("#map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.adresse);
 const fillList = (sel, arr) => { const ul = $(sel); arr.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); }); };
 fillList("#i-prog", CONFIG.programme); fillList("#i-prev", CONFIG.aPrevoir);
@@ -768,7 +769,7 @@ form.addEventListener("submit", async e => {
     store.set("rsvp7", r); tx.hidden = true; showDone(r, true);
   } catch(x) {
     tx.hidden = true; err.hidden = false;
-    err.textContent = "L'envoi n'a pas fonctionné. Réessaie dans un instant, ou préviens directement " + CONFIG.contactNom + " au " + CONFIG.contactTel + ".";
+    err.textContent = "L'envoi n'a pas fonctionné. Réessaie dans un instant, ou " + (CONFIG.contactTel ? "préviens directement " + joindre : "préviens-nous directement au numéro indiqué sur l'invitation papier") + ".";
   }
 });
 $("#again").addEventListener("click", () => { done.hidden = true; form.hidden = false; form.elements.enfant.focus(); });
