@@ -185,8 +185,26 @@ footer p{margin:4px 0}
 .logo-stack .gl2{animation:glitch2 3.2s steps(1) infinite}
 @keyframes glitch1{0%,86%,100%{transform:none;clip-path:inset(0 0 100% 0)}88%{transform:translate(-6px,1px);clip-path:inset(12% 0 55% 0)}91%{transform:translate(5px,-2px);clip-path:inset(60% 0 8% 0)}94%{transform:translate(-3px,0);clip-path:inset(30% 0 40% 0)}}
 @keyframes glitch2{0%,86%,100%{transform:none;clip-path:inset(0 0 100% 0)}89%{transform:translate(6px,-1px);clip-path:inset(45% 0 25% 0)}92%{transform:translate(-5px,2px);clip-path:inset(5% 0 70% 0)}95%{transform:translate(3px,0);clip-path:inset(70% 0 5% 0)}}
-.boot-logo{width:min(320px,70vw);animation:bootlogo 2.2s ease-out both}
+.boot-logo{width:min(300px,70vw,26vh);animation:bootlogo 2.2s ease-out both}
 @keyframes bootlogo{0%{opacity:0;filter:blur(12px)}20%{opacity:1;filter:none}24%{opacity:.2}28%,100%{opacity:1}}
+/* titre de l'écran de chargement */
+.boot-title{margin:-6px 0 0;display:grid;justify-items:center;gap:2px;text-align:center}
+.bt-sup{display:flex;align-items:center;gap:12px;font:800 clamp(13px,3.4vw,17px) "Orbitron",sans-serif;letter-spacing:.42em;margin-right:-.42em;color:var(--cyan);
+  text-shadow:0 0 10px rgba(56,217,255,.8);animation:btfade .8s .5s both}
+.bt-sup::before,.bt-sup::after{content:"";width:clamp(22px,8vw,54px);height:2px;background:linear-gradient(90deg,transparent,var(--cyan))}
+.bt-sup::after{transform:scaleX(-1)}
+.bt-name{font:900 clamp(40px,min(15vw,9vh),96px)/1 "Orbitron",sans-serif;letter-spacing:.04em;
+  background:linear-gradient(100deg,#fff 0%,#ff8cf6 22%,#fff 40%,#7fe6ff 60%,#fff 80%,#ff8cf6 100%) 0 0/250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 6px rgba(255,61,240,.9)) drop-shadow(0 0 22px rgba(123,77,255,.8));animation:btchrome 5s linear infinite}
+.bt-name span{display:inline-block;background:inherit;-webkit-background-clip:text;background-clip:text;animation:btlight 1.1s calc(.9s + var(--i)*.12s) both}
+@keyframes btchrome{to{background-position:-250% 0}}
+@keyframes btfade{from{opacity:0;letter-spacing:1em}to{opacity:1}}
+@keyframes btlight{0%{opacity:0;transform:translateY(14px) scale(.8)}35%{opacity:1;transform:none}45%{opacity:.25}55%{opacity:1}68%{opacity:.5}80%,100%{opacity:1;transform:none}}
+#boot{overflow-y:auto}
+#bootlog{min-height:8em}
+@media (max-height:760px){.boot-in{gap:12px}#bootlog{font-size:13px}.power{width:104px;height:104px}}
+@media (max-width:600px){.boot-logo{width:min(220px,56vw,24vh)}#bootlog{font-size:13px;min-height:8.5em}.boot-in{gap:16px}.power{width:112px;height:112px}}
 #boot{background:radial-gradient(ellipse at 50% 120%,#2b0f63 0,#020108 60%)}
 
 /* bandeau LED */
@@ -292,6 +310,7 @@ body.playing .vinyl{animation-play-state:running}
 <div id="boot" role="dialog" aria-modal="true" aria-label="Démarrage de l'invitation">
   <div class="boot-in">
     <svg class="dplogo boot-logo" viewBox="0 0 381 260" role="img" aria-label="Daft Punk"><use href="#dpl" fill="url(#chrome)"/></svg>
+    <div class="boot-title" role="heading" aria-level="1"><span class="bt-sup">Anniversaire</span><span class="bt-name" id="bt-name">Jules</span></div>
     <pre id="bootlog" aria-live="polite"></pre>
     <div class="bar"><span id="bootbar"></span></div>
     <button id="power" class="power" disabled aria-label="Entrer dans l'invitation">
@@ -661,6 +680,8 @@ function frame(t){
 if (!reduce) requestAnimationFrame(frame); else { drawLed(0, 0); flashFloor(); bars.forEach((x, i) => x.style.transform = "scaleY(" + (.2 + .5 * Math.abs(Math.sin(i))).toFixed(2) + ")"); }
 
 /* ---------- console de démarrage ---------- */
+{ const n = $("#bt-name"); n.textContent = ""; n.setAttribute("aria-label", CONFIG.prenom);
+  [...CONFIG.prenom].forEach((ch, i) => { const sp = document.createElement("span"); sp.textContent = ch; sp.style.setProperty("--i", i); sp.setAttribute("aria-hidden", "true"); n.appendChild(sp); }); }
 const boot = $("#boot"), power = $("#power");
 const lines = ["> Initialisation du système…", "> Calibrage des lasers ........ OK", "> Allumage de la piste LED ..... OK", "> Invitation détectée : " + CONFIG.prenom + ", 7 ans", "> Prêt. Appuie sur le bouton."];
 function runBoot(){
