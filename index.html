@@ -40,7 +40,7 @@ a{color:var(--cyan)}
 /* ---------- console de démarrage ---------- */
 #boot{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#020108;padding:24px;transition:opacity .7s,transform .7s}
 #boot::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
-#boot.off{opacity:0;transform:scale(1.5);filter:blur(6px);pointer-events:none}
+#boot.off{opacity:0;transform:scale(1.4);pointer-events:none}
 .boot-in{width:min(560px,100%);display:grid;gap:22px;justify-items:center}
 #bootlog{margin:0;width:100%;min-height:9.5em;font:15px/1.6 "Share Tech Mono",monospace;color:var(--cyan);text-shadow:0 0 8px rgba(56,217,255,.6);white-space:pre-wrap}
 .bar{width:100%;height:6px;border-radius:3px;background:#140f3a;overflow:hidden}
@@ -271,14 +271,20 @@ body.playing .vinyl{animation-play-state:running}
 /* intro : tunnel de pyramides + flash */
 #warp{position:fixed;inset:0;z-index:70;pointer-events:none;display:none;overflow:hidden}
 #warp.go{display:block}
-#warp svg{position:absolute;inset:0;width:100%;height:100%}
-#warp polygon{fill:none;stroke-width:3;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:50% 66%;
-  filter:drop-shadow(0 0 8px currentColor);animation:tunnel 1s cubic-bezier(.55,0,1,.45) calc(var(--i)*.09s) both}
-@keyframes tunnel{0%{transform:scale(.04);opacity:0}15%{opacity:1}100%{transform:scale(10);opacity:0}}
-#warp .flash{position:absolute;inset:0;opacity:0;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.9) 28%,rgba(255,61,240,.3) 65%,transparent 85%);animation:flash 1.4s ease-out .6s both}
+#warp .tri{position:absolute;left:50%;top:50%;width:90vmax;height:90vmax;margin:-45vmax 0 0 -45vmax;will-change:transform,opacity;
+  animation:tunnel 1s cubic-bezier(.55,0,1,.45) calc(var(--i)*.09s) both}
+#warp .tri polygon{fill:none;stroke-width:2.6;stroke-linejoin:round}
+@keyframes tunnel{0%{transform:scale(.03);opacity:0}15%{opacity:1}100%{transform:scale(3.2);opacity:0}}
+#warp .flash{position:absolute;inset:0;opacity:0;will-change:opacity;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.9) 28%,rgba(255,61,240,.3) 65%,transparent 85%);animation:flash 1.4s ease-out .6s both}
 @keyframes flash{0%{opacity:0}16%{opacity:1}100%{opacity:0}}
-body.arrive main,body.arrive .top{animation:arrive 1.1s cubic-bezier(.2,.8,.2,1) .8s both}
-@keyframes arrive{from{transform:scale(1.15);filter:blur(10px);opacity:0}to{transform:none;filter:none;opacity:1}}
+/* sections hors de l'écran : le navigateur ne les dessine pas (gros gain sur téléphone) */
+#infos,#univers,#robot,#reponse{content-visibility:auto;contain-intrinsic-size:auto 1100px}
+/* tant que l'écran de chargement (opaque) ou le tunnel couvre tout, rien n'est dessiné dessous */
+body.locked main,body.locked .lasers,body.locked .tron,body.locked #sky,body.locked .top,
+body.warping main,body.warping .lasers,body.warping .tron,body.warping #sky,body.warping .top{visibility:hidden}
+#boot.off *,#boot.off *::before,#boot.off *::after{animation-play-state:paused!important}
+body.arrive .hero,body.arrive .top{animation:arrive 1s cubic-bezier(.2,.8,.2,1) .8s both;will-change:transform,opacity}
+@keyframes arrive{from{transform:scale(1.12);opacity:0}to{transform:none;opacity:1}}
 
 /* bandeau jour J */
 .dayj{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 14px;padding:14px 18px;border-radius:14px;
@@ -311,6 +317,16 @@ body.arrive main,body.arrive .top{animation:arrive 1.1s cubic-bezier(.2,.8,.2,1)
 .robot-svg .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
 .robot-svg .ant{animation:antp .975s ease-in-out infinite alternate}
+.robot-svg .eqc{transform-box:fill-box;transform-origin:50% 100%;animation:eqm .49s ease-in-out var(--d) infinite alternate}
+@keyframes eqm{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.robot-svg .spk{animation:spk 1.6s ease-in-out var(--d) infinite}
+@keyframes spk{50%{opacity:.15}}
+.rb-view{position:relative;overflow:hidden;isolation:isolate}
+.rb-view::before{content:"";position:absolute;left:50%;bottom:-6%;width:120%;aspect-ratio:1.15;transform:translateX(-50%);z-index:-1;opacity:.5;
+  background:conic-gradient(from 150deg at 50% 0,transparent 0 0deg,rgba(56,217,255,.35) 0 60deg,transparent 0);
+  clip-path:polygon(50% 0,100% 100%,0 100%);
+  -webkit-mask:repeating-linear-gradient(60deg,#000 0 2px,transparent 2px 34px),repeating-linear-gradient(-60deg,#000 0 2px,transparent 2px 34px),repeating-linear-gradient(0deg,#000 0 2px,transparent 2px 29.4px);
+  mask:repeating-linear-gradient(60deg,#000 0 2px,transparent 2px 34px),repeating-linear-gradient(-60deg,#000 0 2px,transparent 2px 34px),repeating-linear-gradient(0deg,#000 0 2px,transparent 2px 29.4px)}
 @keyframes antp{to{opacity:.3}}
 body.playing .rb-view .robot-svg,body.playing .done-robot .robot-svg{animation:bob .975s ease-in-out infinite}
 @keyframes bob{25%{transform:translateY(-6px) rotate(-3deg)}75%{transform:translateY(-6px) rotate(3deg)}}
@@ -379,7 +395,7 @@ body.playing .rb-view .robot-svg,body.playing .done-robot .robot-svg{animation:b
     <p class="hint">Monte le son avant d'entrer</p>
   </div>
 </div>
-<div id="warp" aria-hidden="true"><svg viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice"><polygon points="0,-40 46,30 -46,30" style="--i:0;color:#38d9ff;stroke:#38d9ff"/><polygon points="0,-40 46,30 -46,30" style="--i:1;color:#ff3df0;stroke:#ff3df0"/><polygon points="0,-40 46,30 -46,30" style="--i:2;color:#7b4dff;stroke:#7b4dff"/><polygon points="0,-40 46,30 -46,30" style="--i:3;color:#38d9ff;stroke:#38d9ff"/><polygon points="0,-40 46,30 -46,30" style="--i:4;color:#ff3df0;stroke:#ff3df0"/><polygon points="0,-40 46,30 -46,30" style="--i:5;color:#ffffff;stroke:#ffffff"/><polygon points="0,-40 46,30 -46,30" style="--i:6;color:#7b4dff;stroke:#7b4dff"/><polygon points="0,-40 46,30 -46,30" style="--i:7;color:#38d9ff;stroke:#38d9ff"/></svg><i class="flash"></i></div>
+<div id="warp" aria-hidden="true"><svg class="tri" viewBox="-50 -50 100 100" style="--i:0"><polygon points="0,-30 34,22 -34,22" stroke="#38d9ff"/></svg><svg class="tri" viewBox="-50 -50 100 100" style="--i:1"><polygon points="0,-30 34,22 -34,22" stroke="#ff3df0"/></svg><svg class="tri" viewBox="-50 -50 100 100" style="--i:2"><polygon points="0,-30 34,22 -34,22" stroke="#7b4dff"/></svg><svg class="tri" viewBox="-50 -50 100 100" style="--i:3"><polygon points="0,-30 34,22 -34,22" stroke="#38d9ff"/></svg><svg class="tri" viewBox="-50 -50 100 100" style="--i:4"><polygon points="0,-30 34,22 -34,22" stroke="#ff3df0"/></svg><svg class="tri" viewBox="-50 -50 100 100" style="--i:5"><polygon points="0,-30 34,22 -34,22" stroke="#ffffff"/></svg><svg class="tri" hidden viewBox="-50 -50 100 100" style="--i:6"><polygon points="0,-30 34,22 -34,22" stroke="#7b4dff"/></svg><svg class="tri" hidden viewBox="-50 -50 100 100" style="--i:7"><polygon points="0,-30 34,22 -34,22" stroke="#38d9ff"/></svg><i class="flash"></i></div>
 
 <header class="top">
   <a class="brand" href="#top">7 ans</a>
@@ -458,7 +474,7 @@ body.playing .rb-view .robot-svg,body.playing .done-robot .robot-svg{animation:b
 
   <section id="robot" class="band robot">
     <h2>Fabrique ton robot</h2>
-    <p class="intro">Choisis la couleur, les yeux, la bouche et les antennes : ton robot sera envoyé avec ta réponse et dansera avec toi sur la piste !</p>
+    <p class="intro">Finition chrome ou or, yeux LED, casque de DJ… Crée ton robot de soirée électro : il sera envoyé avec ta réponse et dansera avec toi sur la piste !</p>
     <div class="rb">
       <div class="rb-view"><div id="rb-svg"></div><p class="rb-name" id="rb-name">Ton robot</p></div>
       <div class="rb-ctrl">
@@ -768,6 +784,7 @@ document.addEventListener("visibilitychange", () => {
 let lastBeat = 0, prevB = 0, avgBass = .3, varBass = .002;
 let lastB = -1; const beatEls = [...document.querySelectorAll(".lasers, .poster, .seven")];
 function frame(t){
+  if (document.body.classList.contains("warping") || document.body.classList.contains("locked")) { requestAnimationFrame(frame); return; }
   let b = 0;
   if (an && playing) an.getByteFrequencyData(freq);
   if (an && playing && freq.some(v => v > 0)) {
@@ -815,7 +832,8 @@ function runBoot(){
 power.addEventListener("click", () => {
   startAudio();
   if (!reduce) {
-    const warp = $("#warp"); warp.classList.add("go"); document.body.classList.add("arrive");
+    const warp = $("#warp"); warp.classList.add("go"); document.body.classList.add("arrive", "warping");
+    setTimeout(() => document.body.classList.remove("warping"), 1000);
     setTimeout(() => { warp.remove(); document.body.classList.remove("arrive"); }, 2300);
   }
   boot.classList.add("off"); document.body.classList.remove("locked"); document.body.classList.add("live");
@@ -847,54 +865,93 @@ $("#ics").addEventListener("click", () => {
 
 /* ---------- atelier « Fabrique ton robot » (design original) ---------- */
 const RB = {
-  couleur: { legend: "Couleur", opts: [["argent", "Argent", "#f2f5fb", "#7f8ca6"], ["or", "Or", "#ffe9a8", "#c08a28"], ["cyan", "Cyan", "#b4f4ff", "#1485b8"], ["magenta", "Magenta", "#ffc2f8", "#b8169f"], ["violet", "Violet", "#d6c4ff", "#5530cc"], ["vert", "Vert néon", "#d0ffda", "#1c9c4c"]] },
-  yeux:    { legend: "Yeux", opts: [["ronds", "Ronds"], ["coeurs", "Cœurs"], ["etoiles", "Étoiles"], ["pixels", "Pixels"]] },
-  bouche:  { legend: "Bouche", opts: [["sourire", "Sourire"], ["grille", "Haut-parleur"], ["o", "Oh !"], ["dents", "Dents"]] },
-  antennes:{ legend: "Antennes", opts: [["deux", "Deux"], ["une", "Une"], ["radar", "Radars"], ["aucune", "Aucune"]] },
-  lumiere: { legend: "Lumières", opts: [["cyan", "Cyan", "#38d9ff"], ["magenta", "Magenta", "#ff3df0"], ["jaune", "Jaune", "#ffe14d"], ["rouge", "Rouge", "#ff4d6a"]] }
+  couleur: { legend: "Finition", opts: [
+    ["argent", "Chrome", ["#ffffff", "#c9d1de", "#6f7a92", "#eef2f8", "#8b96ad"]],
+    ["or", "Or", ["#fff4c7", "#e8bb4f", "#8c5c13", "#f8d97c", "#a9761f"]],
+    ["noir", "Noir brillant", ["#6a7080", "#1a1b22", "#000000", "#30333e", "#0b0b0f"]],
+    ["cyan", "Néon cyan", ["#d8fbff", "#5fdcff", "#0d6f9e", "#a6efff", "#1688bd"]],
+    ["magenta", "Néon magenta", ["#ffe0fb", "#ff6ff0", "#8e0f7c", "#ffb0f6", "#b8169f"]],
+    ["violet", "Néon violet", ["#ece4ff", "#9b7bff", "#3a1c9e", "#c9b6ff", "#5530cc"]]] },
+  yeux:    { legend: "Yeux LED", opts: [["ronds", "Ronds"], ["coeurs", "Cœurs"], ["etoiles", "Étoiles"], ["joie", "Joie ^ ^"]] },
+  bouche:  { legend: "Bouche LED", opts: [["egaliseur", "Égaliseur"], ["sourire", "Sourire"], ["o", "Oh !"], ["onde", "Onde"]] },
+  antennes:{ legend: "Sur la tête", opts: [["casque", "Casque DJ"], ["deux", "Deux antennes"], ["une", "Une antenne"], ["aucune", "Rien"]] },
+  tenue:   { legend: "Tenue", opts: [["cuir", "Blouson cuir"], ["paillettes", "Paillettes"], ["neon", "Lignes néon"]] },
+  lumiere: { legend: "Couleur des LED", opts: [["cyan", "Cyan", "#38d9ff"], ["magenta", "Magenta", "#ff3df0"], ["jaune", "Jaune", "#ffd84d"], ["blanc", "Blanc", "#f4f7ff"]] }
 };
 const pick = (k, v) => RB[k].opts.find(o => o[0] === v) || RB[k].opts[0];
-let robot = Object.assign({ couleur: "argent", yeux: "ronds", bouche: "sourire", antennes: "deux", lumiere: "cyan" }, store.get("robot7") || {});
+let robot = Object.assign({ couleur: "argent", yeux: "ronds", bouche: "egaliseur", antennes: "casque", tenue: "cuir", lumiere: "cyan" }, store.get("robot7") || {});
 for (const k in RB) robot[k] = pick(k, robot[k])[0];           // valeurs toujours issues des listes ci-dessus
 
+/* matrices LED (X = allumé) */
+const EYES = {
+  ronds:   ["..XXX..", ".XXXXX.", "XXXXXXX", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX.."],
+  coeurs:  [".XX.XX.", "XXXXXXX", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."],
+  etoiles: ["...X...", "..XXX..", "XXXXXXX", ".XXXXX.", "..XXX..", ".XX.XX.", ".X...X."],
+  joie:    [".......", "...X...", "..X.X..", ".X...X.", "X.....X", ".......", "......."]
+};
+const MOUTH = {
+  sourire: ["X...........X", ".X.........X.", "..XX.....XX..", "....XXXXX....", "............."],
+  o:       ["....XXXXX....", "...X.....X...", "...X.....X...", "...X.....X...", "....XXXXX...."],
+  onde:    ["..XX.....XX..", ".X..X...X..X.", "X....X.X....X", "......X......", "............."]
+};
+function leds(map, cx, cy, P, L){
+  const w = map[0].length, h = map.length; let out = "";
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const on = map[y][x] === "X", px = (cx + (x - (w - 1) / 2) * P).toFixed(1), py = (cy + (y - (h - 1) / 2) * P).toFixed(1);
+    out += `<circle cx="${px}" cy="${py}" r="${(P * .42).toFixed(2)}" fill="${on ? L : "#ffffff"}" opacity="${on ? 1 : .06}"/>`;
+  }
+  return out;
+}
+function eqMouth(cx, cy, P, L){
+  let out = "";
+  for (let x = 0; x < 13; x++) {
+    let col = "";
+    for (let y = 0; y < 5; y++) col += `<circle cx="${(cx + (x - 6) * P).toFixed(1)}" cy="${(cy + (y - 2) * P).toFixed(1)}" r="${(P * .42).toFixed(2)}" fill="${L}"/>`;
+    out += `<g class="eqc" style="--d:${(-(x * 137) % 600) / 1000}s">${col}</g>`;
+  }
+  return out;
+}
 function robotSVG(c, uid){
-  const [, , c1, c2] = pick("couleur", c.couleur), L = pick("lumiere", c.lumiere)[2], g = "rbg" + uid;
-  const heart = (x, y) => `<path d="M${x} ${y + 9}c-9-6-14-11-14-17a7 7 0 0 1 14-3a7 7 0 0 1 14 3c0 6-5 11-14 17z" fill="${L}"/>`;
-  const star = (x, y) => { let pts = ""; for (let i = 0; i < 10; i++) { const a = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? 5 : 12; pts += (x + Math.cos(a) * rr).toFixed(1) + "," + (y + Math.sin(a) * rr).toFixed(1) + " "; } return `<polygon points="${pts}" fill="${L}"/>`; };
-  const pix = (x, y) => [[-9, 4], [-4.5, -0.5], [0, -5], [4.5, -0.5], [9, 4]].map(([dx, dy]) => `<rect x="${x + dx - 2.5}" y="${y + dy - 2.5}" width="5" height="5" fill="${L}"/>`).join("");
-  const eyes = {
-    ronds: `<circle cx="78" cy="108" r="11" fill="${L}"/><circle cx="122" cy="108" r="11" fill="${L}"/><circle cx="82" cy="104" r="3.5" fill="#fff"/><circle cx="126" cy="104" r="3.5" fill="#fff"/>`,
-    coeurs: heart(78, 104) + heart(122, 104), etoiles: star(78, 108) + star(122, 108), pixels: pix(78, 108) + pix(122, 108)
-  }[c.yeux];
-  const mouth = {
-    sourire: `<path d="M82 132q18 14 36 0" fill="none" stroke="${L}" stroke-width="5" stroke-linecap="round"/>`,
-    grille: [0, 1, 2, 3, 4].map(i => `<rect x="${78 + i * 9.5}" y="128" width="5.5" height="13" rx="2" fill="${L}" opacity=".85"/>`).join(""),
-    o: `<circle cx="100" cy="136" r="8" fill="none" stroke="${L}" stroke-width="4"/>`,
-    dents: `<rect x="80" y="128" width="40" height="15" rx="4" fill="#fff"/><path d="M90 128v15M100 128v15M110 128v15M80 135.5h40" stroke="#0a0820" stroke-width="1.6"/>`
-  }[c.bouche];
-  const ant = {
-    deux: `<path d="M72 50 58 18M128 50l14-32" stroke="${c2}" stroke-width="5" stroke-linecap="round"/><circle class="ant" cx="58" cy="16" r="8" fill="${L}"/><circle class="ant" cx="142" cy="16" r="8" fill="${L}"/>`,
-    une: `<path d="M100 46V14" stroke="${c2}" stroke-width="5" stroke-linecap="round"/><circle class="ant" cx="100" cy="12" r="10" fill="${L}"/>`,
-    radar: `<path d="M10 92c-8 10-8 26 0 36M190 92c8 10 8 26 0 36" fill="none" stroke="${L}" stroke-width="4" stroke-linecap="round" class="ant"/><rect x="88" y="34" width="24" height="12" rx="4" fill="${c2}"/>`,
-    aucune: `<rect x="84" y="36" width="32" height="10" rx="5" fill="${c2}"/><circle class="ant" cx="100" cy="41" r="3" fill="${L}"/>`
+  const st = pick("couleur", c.couleur)[2], L = pick("lumiere", c.lumiere)[2], g = "rbg" + uid, j = "rbj" + uid;
+  const metal = st.map((col, i) => `<stop offset="${[0, .3, .52, .74, 1][i]}" stop-color="${col}"/>`).join("");
+  const P = 4.3;
+  const eyes = leds(EYES[c.yeux] || EYES.ronds, 77, 104, P, L) + leds(EYES[c.yeux] || EYES.ronds, 123, 104, P, L);
+  const mouth = c.bouche === "egaliseur" ? eqMouth(100, 140, P, L) : leds(MOUTH[c.bouche] || MOUTH.sourire, 100, 140, P, L);
+  const top = {
+    casque: `<path d="M26 104C26 30 174 30 174 104" fill="none" stroke="#15151b" stroke-width="10" stroke-linecap="round"/><path d="M26 104C26 30 174 30 174 104" fill="none" stroke="url(#${g})" stroke-width="4" stroke-linecap="round"/>
+      <rect x="6" y="86" width="30" height="50" rx="12" fill="#15151b" stroke="url(#${g})" stroke-width="3"/><rect x="164" y="86" width="30" height="50" rx="12" fill="#15151b" stroke="url(#${g})" stroke-width="3"/>
+      <circle class="ant" cx="21" cy="111" r="5" fill="${L}"/><circle class="ant" cx="179" cy="111" r="5" fill="${L}"/>`,
+    deux: `<path d="M72 50 58 18M128 50l14-32" stroke="url(#${g})" stroke-width="5" stroke-linecap="round"/><circle class="ant" cx="58" cy="16" r="7" fill="${L}"/><circle class="ant" cx="142" cy="16" r="7" fill="${L}"/>`,
+    une: `<path d="M100 46V14" stroke="url(#${g})" stroke-width="5" stroke-linecap="round"/><circle class="ant" cx="100" cy="12" r="9" fill="${L}"/>`,
+    aucune: ""
   }[c.antennes];
-  return `<svg class="robot-svg" viewBox="0 0 200 214" role="img" aria-label="Robot ${pick("couleur", c.couleur)[1]}, yeux ${pick("yeux", c.yeux)[1].toLowerCase()}">
-  <defs><linearGradient id="${g}" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
-  ${ant}
-  <rect x="80" y="172" width="40" height="16" rx="4" fill="${c2}"/>
-  <rect x="48" y="184" width="104" height="28" rx="14" fill="url(#${g})" stroke="#0b0820" stroke-width="3"/>
-  <circle cx="86" cy="198" r="4" fill="${L}" class="ant"/><circle cx="100" cy="198" r="4" fill="#fff" opacity=".8"/><circle cx="114" cy="198" r="4" fill="${L}" class="ant"/>
-  <rect x="16" y="92" width="20" height="44" rx="8" fill="${c2}" stroke="#0b0820" stroke-width="3"/><rect x="164" y="92" width="20" height="44" rx="8" fill="${c2}" stroke="#0b0820" stroke-width="3"/>
+  const sideBolts = c.antennes === "casque" ? "" : `<rect x="18" y="94" width="16" height="40" rx="7" fill="url(#${g})" stroke="#0b0820" stroke-width="3"/><rect x="166" y="94" width="16" height="40" rx="7" fill="url(#${g})" stroke="#0b0820" stroke-width="3"/>`;
+  const outfit = {
+    cuir: `<path d="M100 186v40" stroke="#cfd6e4" stroke-width="2.5" stroke-dasharray="3 2"/><path d="M78 186l22 16 22-16" fill="none" stroke="#2c2c35" stroke-width="3"/>`,
+    paillettes: Array.from({ length: 22 }, (_, i) => `<circle class="spk" style="--d:${(i * 0.23) % 1.6}s" cx="${44 + (i * 47) % 112}" cy="${194 + (i * 13) % 26}" r="1.8" fill="#fff"/>`).join("") + `<path d="M100 186v40" stroke="#cfd6e4" stroke-width="2"/>`,
+    neon: `<path d="M64 192l-8 34M136 192l8 34" stroke="${L}" stroke-width="3" stroke-linecap="round" style="filter:drop-shadow(0 0 4px ${L})"/><path d="M100 186v40" stroke="#cfd6e4" stroke-width="2"/>`
+  }[c.tenue];
+  return `<svg class="robot-svg" viewBox="0 0 200 226" role="img" aria-label="Robot ${pick("couleur", c.couleur)[1]}, yeux ${pick("yeux", c.yeux)[1].toLowerCase()}">
+  <defs>
+    <linearGradient id="${g}" x1="0" y1="0" x2=".25" y2="1">${metal}</linearGradient>
+    <linearGradient id="${j}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3a44"/><stop offset=".5" stop-color="#16161c"/><stop offset="1" stop-color="#050507"/></linearGradient>
+  </defs>
+  <path d="M30 226c2-26 18-40 46-42h48c28 2 44 16 46 42z" fill="url(#${j})" stroke="#000" stroke-width="2"/>
+  <path d="M70 186l-12 14 10 4-6 22M130 186l12 14-10 4 6 22" fill="none" stroke="#3d3d48" stroke-width="2"/>
+  ${outfit}
+  <rect x="82" y="170" width="36" height="18" rx="4" fill="url(#${g})" stroke="#0b0820" stroke-width="2"/>
+  ${sideBolts}
   <rect x="30" y="44" width="140" height="132" rx="44" fill="url(#${g})" stroke="#0b0820" stroke-width="3"/>
-  <rect x="50" y="54" width="54" height="9" rx="4.5" fill="#fff" opacity=".45"/>
-  <rect x="50" y="78" width="100" height="78" rx="24" fill="#0a0820" stroke="${L}" stroke-width="2" stroke-opacity=".6"/>
-  <g class="eyes" style="filter:drop-shadow(0 0 5px ${L})">${eyes}</g>
-  <circle cx="64" cy="134" r="6" fill="#ff3df0" opacity=".35"/><circle cx="136" cy="134" r="6" fill="#ff3df0" opacity=".35"/>
-  <g style="filter:drop-shadow(0 0 4px ${L})">${mouth}</g>
+  <path d="M46 70q10-20 40-24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+  <rect x="46" y="76" width="108" height="86" rx="26" fill="#050409" stroke="#000" stroke-width="2"/>
+  <path d="M54 84q28-6 56 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".18"/>
+  <g class="eyes" style="filter:drop-shadow(0 0 3px ${L})">${eyes}</g>
+  <g style="filter:drop-shadow(0 0 3px ${L})">${mouth}</g>
+  ${top}
 </svg>`;
 }
-const robotDesc = c => "couleur " + pick("couleur", c.couleur)[1] + ", yeux " + pick("yeux", c.yeux)[1] + ", bouche " + pick("bouche", c.bouche)[1] + ", antennes " + pick("antennes", c.antennes)[1] + ", lumières " + pick("lumiere", c.lumiere)[1];
-function robotName(){ const n = (($("#form").elements.enfant.value || guest || "").trim()); txt("#rb-name", n ? "Le robot de " + n : "Ton robot"); }
+const robotDesc = c => "finition " + pick("couleur", c.couleur)[1] + ", yeux " + pick("yeux", c.yeux)[1] + ", bouche " + pick("bouche", c.bouche)[1] + ", tête " + pick("antennes", c.antennes)[1] + ", tenue " + pick("tenue", c.tenue)[1] + ", LED " + pick("lumiere", c.lumiere)[1];
+function robotName(){ const n = (($("#form").elements.enfant.value || guest || "").trim()); txt("#rb-name", n ? "Le robot " + (/^[aeiouyhàâäéèêëîïôöùûü]/i.test(n) ? "d'" : "de ") + n : "Ton robot"); }
 function renderRobot(){
   $("#rb-svg").innerHTML = robotSVG(robot, "v");
   $("#robot-field").value = robotDesc(robot);
@@ -907,7 +964,7 @@ function renderRobot(){
     for (const o of RB[k].opts) {
       const lab = document.createElement("label"), inp = document.createElement("input"), sp = document.createElement("span");
       lab.className = "chip"; inp.type = "radio"; inp.name = "rb-" + k; inp.value = o[0]; inp.checked = robot[k] === o[0];
-      if (o[2]) { const dot = document.createElement("i"); dot.style.background = k === "couleur" ? "linear-gradient(135deg," + o[2] + "," + o[3] + ")" : o[2]; sp.appendChild(dot); }
+      if (o[2] && k !== "tenue") { const dot = document.createElement("i"); dot.style.background = k === "couleur" ? "linear-gradient(160deg," + o[2].join(",") + ")" : o[2]; sp.appendChild(dot); }
       sp.appendChild(document.createTextNode(o[1])); lab.append(inp, sp); chips.appendChild(lab);
       inp.addEventListener("change", () => { robot[k] = o[0]; renderRobot(); });
     }
@@ -972,9 +1029,10 @@ form.addEventListener("submit", async e => {
     err.textContent = "L'envoi n'a pas fonctionné. Réessaie dans un instant, ou " + (CONFIG.contactTel ? "préviens directement " + joindre : "préviens-nous directement au numéro indiqué sur l'invitation papier") + ".";
   }
 });
-$("#again").addEventListener("click", () => { done.hidden = true; form.hidden = false; form.elements.enfant.focus(); });
+$("#again").addEventListener("click", () => { done.hidden = true; form.hidden = false; if (guest) form.elements.enfant.value = guest; robotName(); form.elements.enfant.focus(); });
 const saved = store.get("rsvp7");
-if (saved && saved.enfant) showDone(saved, false);
+// lien personnalisé pour un autre enfant (ex. un parent qui a deux enfants invités) : on montre un formulaire neuf
+if (saved && saved.enfant && !(guest && saved.enfant.toLowerCase() !== guest.toLowerCase())) showDone(saved, false);
 
 /* ---------- confettis néon ---------- */
 const fx = $("#fx"), fc = fx.getContext("2d");
