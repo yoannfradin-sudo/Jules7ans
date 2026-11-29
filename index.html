@@ -4,11 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Invitation 7 ans — V2 Daft Punk</title>
+<meta name="robots" content="noindex, nofollow">  <!-- invitation privée : pas de référencement Google -->
 <meta name="description" content="Invitation d'anniversaire : 7 ans, soirée robots et lasers. Réponds en ligne !">
 <!-- Aperçu WhatsApp / SMS : remplace TON-SITE par l'adresse réelle une fois en ligne -->
 <meta property="og:title" content="Invitation : anniversaire 7 ans">
 <meta property="og:description" content="Lasers, casques et piste de danse. Clique pour répondre !">
-<meta property="og:image" content="https://yoannfradin-sudo.github.io/Jules7ans/assets/affiche.jpg">
+<meta property="og:image" content="https://jules7ans.yoannfradin.fr/assets/affiche.jpg">
+<meta property="og:url" content="https://jules7ans.yoannfradin.fr/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#05040f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +40,7 @@ a{color:var(--cyan)}
 /* ---------- console de démarrage ---------- */
 #boot{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#020108;padding:24px;transition:opacity .7s,transform .7s}
 #boot::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgba(255,255,255,.035) 0 1px,transparent 1px 3px)}
-#boot.off{opacity:0;transform:scale(1.08);pointer-events:none}
+#boot.off{opacity:0;transform:scale(1.5);filter:blur(6px);pointer-events:none}
 .boot-in{width:min(560px,100%);display:grid;gap:22px;justify-items:center}
 #bootlog{margin:0;width:100%;min-height:9.5em;font:15px/1.6 "Share Tech Mono",monospace;color:var(--cyan);text-shadow:0 0 8px rgba(56,217,255,.6);white-space:pre-wrap}
 .bar{width:100%;height:6px;border-radius:3px;background:#140f3a;overflow:hidden}
@@ -261,6 +263,62 @@ body.playing .vinyl{animation-play-state:running}
 .credits{max-width:60em;margin:10px auto 0;font-size:12px;color:var(--dim);opacity:.75}
 .credits a{color:inherit}
 .hero .logo-stack{margin-bottom:-6px}
+
+/* ================= V3 : invité, robot, intro, jour J ================= */
+.bt-guest{margin:2px 0 0;font:800 clamp(15px,4vw,20px) "Orbitron",sans-serif;color:#fff;text-align:center;
+  text-shadow:0 0 10px var(--mag),0 0 22px var(--mag);animation:btfade .8s 1.6s both}
+
+/* intro : tunnel de pyramides + flash */
+#warp{position:fixed;inset:0;z-index:70;pointer-events:none;display:none;overflow:hidden}
+#warp.go{display:block}
+#warp svg{position:absolute;inset:0;width:100%;height:100%}
+#warp polygon{fill:none;stroke-width:3;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:50% 66%;
+  filter:drop-shadow(0 0 8px currentColor);animation:tunnel 1s cubic-bezier(.55,0,1,.45) calc(var(--i)*.09s) both}
+@keyframes tunnel{0%{transform:scale(.04);opacity:0}15%{opacity:1}100%{transform:scale(10);opacity:0}}
+#warp .flash{position:absolute;inset:0;opacity:0;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.9) 28%,rgba(255,61,240,.3) 65%,transparent 85%);animation:flash 1.4s ease-out .6s both}
+@keyframes flash{0%{opacity:0}16%{opacity:1}100%{opacity:0}}
+body.arrive main,body.arrive .top{animation:arrive 1.1s cubic-bezier(.2,.8,.2,1) .8s both}
+@keyframes arrive{from{transform:scale(1.15);filter:blur(10px);opacity:0}to{transform:none;filter:none;opacity:1}}
+
+/* bandeau jour J */
+.dayj{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 14px;padding:14px 18px;border-radius:14px;
+  background:linear-gradient(90deg,rgba(255,61,240,.22),rgba(56,217,255,.18));border:2px solid var(--mag);box-shadow:0 0 26px rgba(255,61,240,.45);animation:djpulse 1.95s ease-in-out infinite}
+.dayj b{font:900 clamp(20px,3vw,28px) "Orbitron",sans-serif;color:#fff;text-shadow:0 0 12px var(--mag)}
+.dayj span{grid-column:1;color:var(--ink)}
+.dayj .btn{grid-row:1/3;grid-column:2}
+@keyframes djpulse{50%{box-shadow:0 0 44px rgba(56,217,255,.6);border-color:var(--cyan)}}
+@media (max-width:600px){.dayj{grid-template-columns:1fr}.dayj .btn{grid-row:auto;grid-column:1}}
+
+/* atelier robot */
+.robot .intro{max-width:46em;margin:-12px auto 30px;text-align:center;color:var(--dim)}
+.rb{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);max-width:1100px;margin:0 auto;align-items:center}
+.rb-view{display:grid;justify-items:center;gap:10px;padding:24px 10px;border-radius:18px;background:radial-gradient(ellipse at 50% 85%,#2b1270,#0a0820 70%);border:1px solid var(--line)}
+.rb-view .robot-svg{width:min(100%,300px)}
+.rb-name{margin:0;font:800 18px "Orbitron",sans-serif;color:#fff;text-shadow:0 0 12px var(--mag);text-align:center}
+.rb-ctrl{display:grid;gap:22px}
+#rb-opts{display:grid;gap:20px}
+.rb-ctrl fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.rb-ctrl legend{font:800 15px "Orbitron",sans-serif;color:var(--cyan);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#0a0920;font-weight:600;transition:all .2s}
+.chip i{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.chip input:checked+span{border-color:var(--cyan);background:rgba(56,217,255,.16);box-shadow:0 0 16px rgba(56,217,255,.45);color:#fff}
+.chip input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.rb-actions{display:flex;flex-wrap:wrap;gap:10px}
+.robot-svg{display:block;overflow:visible}
+.robot-svg .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+.robot-svg .ant{animation:antp .975s ease-in-out infinite alternate}
+@keyframes antp{to{opacity:.3}}
+body.playing .rb-view .robot-svg,body.playing .done-robot .robot-svg{animation:bob .975s ease-in-out infinite}
+@keyframes bob{25%{transform:translateY(-6px) rotate(-3deg)}75%{transform:translateY(-6px) rotate(3deg)}}
+.done-robot{display:grid;justify-items:center;gap:6px}
+.done-robot .robot-svg{width:150px}
+.done-robot p{margin:0;font-size:14px;color:var(--dim)}
+@media (max-width:900px){.rb{grid-template-columns:1fr}.rb-view .robot-svg{width:min(70vw,260px)}}
+
 @media (max-width:900px){.stage{grid-template-columns:1fr}.hero .logo-stack{margin:0 auto -10px;width:min(62vw,240px)}}
 @media (max-width:600px){.vinyl{width:min(70vw,260px)}.pyr{padding:10px 4px 0}.shot .ph{aspect-ratio:4/3}}
 
@@ -311,6 +369,7 @@ body.playing .vinyl{animation-play-state:running}
   <div class="boot-in">
     <svg class="dplogo boot-logo" viewBox="0 0 381 260" role="img" aria-label="Daft Punk"><use href="#dpl" fill="url(#chrome)"/></svg>
     <div class="boot-title" role="heading" aria-level="1"><span class="bt-sup">Anniversaire</span><span class="bt-name" id="bt-name">Jules</span></div>
+    <p class="bt-guest" id="bt-guest" hidden></p>
     <pre id="bootlog" aria-live="polite"></pre>
     <div class="bar"><span id="bootbar"></span></div>
     <button id="power" class="power" disabled aria-label="Entrer dans l'invitation">
@@ -320,10 +379,11 @@ body.playing .vinyl{animation-play-state:running}
     <p class="hint">Monte le son avant d'entrer</p>
   </div>
 </div>
+<div id="warp" aria-hidden="true"><svg viewBox="-100 -100 200 200" preserveAspectRatio="xMidYMid slice"><polygon points="0,-40 46,30 -46,30" style="--i:0;color:#38d9ff;stroke:#38d9ff"/><polygon points="0,-40 46,30 -46,30" style="--i:1;color:#ff3df0;stroke:#ff3df0"/><polygon points="0,-40 46,30 -46,30" style="--i:2;color:#7b4dff;stroke:#7b4dff"/><polygon points="0,-40 46,30 -46,30" style="--i:3;color:#38d9ff;stroke:#38d9ff"/><polygon points="0,-40 46,30 -46,30" style="--i:4;color:#ff3df0;stroke:#ff3df0"/><polygon points="0,-40 46,30 -46,30" style="--i:5;color:#ffffff;stroke:#ffffff"/><polygon points="0,-40 46,30 -46,30" style="--i:6;color:#7b4dff;stroke:#7b4dff"/><polygon points="0,-40 46,30 -46,30" style="--i:7;color:#38d9ff;stroke:#38d9ff"/></svg><i class="flash"></i></div>
 
 <header class="top">
   <a class="brand" href="#top">7 ans</a>
-  <nav aria-label="Sections"><a href="#infos">Infos</a><a href="#univers">Univers</a><a href="#teaser" id="nav-teaser" hidden>Vidéo</a><a href="#reponse">Répondre</a></nav>
+  <nav aria-label="Sections"><a href="#infos">Infos</a><a href="#univers">Univers</a><a href="#robot">Robot</a><a href="#teaser" id="nav-teaser" hidden>Vidéo</a><a href="#reponse">Répondre</a></nav>
   <button id="sound" class="sound" aria-pressed="true" aria-label="Couper la musique" hidden>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
   </button>
@@ -340,7 +400,8 @@ body.playing .vinyl{animation-play-state:running}
         <svg class="dplogo gl1" viewBox="0 0 381 260" aria-hidden="true"><use href="#dpl" fill="url(#gcyan)"/></svg>
         <svg class="dplogo gl2" viewBox="0 0 381 260" aria-hidden="true"><use href="#dpl" fill="url(#gmag)"/></svg>
       </div>
-      <p class="kicker">Invitation officielle — soirée Daft Punk</p>
+      <div class="dayj" id="dayj" role="status" hidden><b id="dayj-t"></b><span id="dayj-s"></span><a class="btn ghost js-map" target="_blank" rel="noopener">Ouvrir le plan</a></div>
+      <p class="kicker" id="kicker">Invitation officielle — soirée Daft Punk</p>
       <h1><span id="h-prenom">Prénom</span> fête ses <span class="seven">7</span> ans</h1>
       <p class="lead" id="lead">Lasers, casques de robots et piste lumineuse : viens danser avec nous pour un anniversaire 100 % Daft Punk.</p>
       <ul class="facts">
@@ -394,6 +455,19 @@ body.playing .vinyl{animation-play-state:running}
     </div>
   </section>
 
+
+  <section id="robot" class="band robot">
+    <h2>Fabrique ton robot</h2>
+    <p class="intro">Choisis la couleur, les yeux, la bouche et les antennes : ton robot sera envoyé avec ta réponse et dansera avec toi sur la piste !</p>
+    <div class="rb">
+      <div class="rb-view"><div id="rb-svg"></div><p class="rb-name" id="rb-name">Ton robot</p></div>
+      <div class="rb-ctrl">
+        <div id="rb-opts"></div>
+        <div class="rb-actions"><button class="btn ghost" type="button" id="rb-rand">Surprise !</button><a class="btn ghost" href="#reponse">Répondre avec mon robot</a></div>
+      </div>
+    </div>
+  </section>
+
   <section id="teaser" class="band teaser" hidden>
     <h2>Bande-annonce</h2>
     <video id="vid" muted loop playsinline controls preload="metadata"></video>
@@ -406,6 +480,7 @@ body.playing .vinyl{animation-play-state:running}
     <div class="form-box">
       <form name="rsvp" id="form" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="rsvp">
+        <input type="hidden" name="robot" id="robot-field">
         <p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
         <fieldset class="choice">
           <legend>Tu viens ?</legend>
@@ -424,6 +499,7 @@ body.playing .vinyl{animation-play-state:running}
         <button class="btn" type="submit">Envoyer ma réponse</button>
       </form>
       <div class="done" id="done" hidden>
+        <div class="done-robot" id="done-robot" hidden></div>
         <p class="big" id="done-t">Message reçu</p>
         <p id="done-txt"></p>
         <button class="btn ghost" id="again" type="button">Modifier ma réponse</button>
@@ -487,17 +563,48 @@ txt("#r-avant", CONFIG.reponseAvant); txt("#msg-l", "Un petit message pour " + C
 const joindre = CONFIG.contactTel ? CONFIG.contactNom + " au " + CONFIG.contactTel : "nous au numéro indiqué sur l'invitation papier";
 txt("#ct", CONFIG.contactTel ? "Appelle " + joindre + "." : "Appelle-nous au numéro indiqué sur l'invitation papier.");
 // l'adresse complète n'est décodée qu'au clic : elle n'apparaît ni sur la page ni au survol du bouton
-const mapBtn = $("#map");
-mapBtn.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.adresse);
-mapBtn.addEventListener("click", () => { try { mapBtn.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(atob(CONFIG.plan)); } catch(e){} setTimeout(() => { mapBtn.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.adresse); }, 0); });
+const mapUrl = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+document.querySelectorAll("#map, .js-map").forEach(a => {
+  a.href = mapUrl(CONFIG.adresse);
+  a.addEventListener("click", () => { try { a.href = mapUrl(atob(CONFIG.plan)); } catch(e){} setTimeout(() => { a.href = mapUrl(CONFIG.adresse); }, 0); });
+});
 const fillList = (sel, arr) => { const ul = $(sel); arr.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); }); };
 fillList("#i-prog", CONFIG.programme); fillList("#i-prev", CONFIG.aPrevoir);
+
+/* ---------- lien personnalisé : ?invite=Léo ---------- */
+const params = new URLSearchParams(location.search);
+let guest = (params.get("invite") || "").replace(/[<>"]/g, "").trim().slice(0, 30);
+if (guest) {
+  guest = guest.charAt(0).toUpperCase() + guest.slice(1);
+  const g = $("#bt-guest"); g.textContent = guest + ", cette invitation est pour toi !"; g.hidden = false;
+  txt("#kicker", "Invitation officielle pour " + guest + " — soirée Daft Punk");
+}
+
+/* ---------- date simulée pour tester : ?simuler=2026-12-19T10:00 ---------- */
+const simDate = params.get("simuler") ? new Date(params.get("simuler")) : null;
+const simOffset = simDate && !isNaN(simDate) ? simDate - Date.now() : 0;
+const now = () => Date.now() + simOffset;
+
+/* ---------- mode jour J ---------- */
+function dayMode(){
+  const n = new Date(now()), box = $("#dayj");
+  const sameDay = n.toDateString() === start.toDateString();
+  const tomorrow = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1).toDateString() === start.toDateString();
+  let t = "", st = "";
+  if (sameDay && n < start) { t = "C'est aujourd'hui !"; st = "Rendez-vous à " + hm(start) + " — " + CONFIG.lieu + ", " + CONFIG.adresse; }
+  else if (sameDay && n < end) { t = "La fête a commencé !"; st = "On danse jusqu'à " + hm(end) + ". Tu arrives ?"; }
+  else if (tomorrow) { t = "C'est demain !"; st = "Rendez-vous demain à " + hm(start) + ". Prépare ton meilleur pas de danse."; }
+  box.hidden = !t; txt("#dayj-t", t); txt("#dayj-s", st);
+  document.body.classList.toggle("jourj", sameDay && n < end);
+  return t;
+}
+const dayTitle = dayMode(); setInterval(dayMode, 60000);
 
 /* ---------- compte à rebours ---------- */
 let cdTimer;
 function tick(){
-  const ms = start - Date.now();
-  if (ms <= 0) { const c = $("#count"); c.textContent = ""; const p = document.createElement("p"); p.className = "jj"; p.textContent = end > Date.now() ? "C'est maintenant !" : "Merci d'être venus !"; c.appendChild(p); clearInterval(cdTimer); return; }
+  const ms = start - now();
+  if (ms <= 0) { const c = $("#count"); c.textContent = ""; const p = document.createElement("p"); p.className = "jj"; p.textContent = end > now() ? "C'est maintenant !" : "Merci d'être venus !"; c.appendChild(p); clearInterval(cdTimer); return; }
   const s = Math.floor(ms / 1000), p2 = n => String(n).padStart(2, "0");
   txt("#c-j", p2(Math.floor(s / 86400))); txt("#c-h", p2(Math.floor(s / 3600) % 24)); txt("#c-m", p2(Math.floor(s / 60) % 60)); txt("#c-s", p2(s % 60));
 }
@@ -693,7 +800,7 @@ if (!reduce) requestAnimationFrame(frame); else { drawLed(0, 0); flashFloor(); b
 { const n = $("#bt-name"); n.textContent = ""; n.setAttribute("aria-label", CONFIG.prenom);
   [...CONFIG.prenom].forEach((ch, i) => { const sp = document.createElement("span"); sp.textContent = ch; sp.style.setProperty("--i", i); sp.setAttribute("aria-hidden", "true"); n.appendChild(sp); }); }
 const boot = $("#boot"), power = $("#power");
-const lines = ["> Initialisation du système…", "> Calibrage des lasers ........ OK", "> Allumage de la piste LED ..... OK", "> Invitation détectée : " + CONFIG.prenom + ", 7 ans", "> Prêt. Appuie sur le bouton."];
+const lines = ["> Initialisation du système…", ...(guest ? ["> Invité reconnu : " + guest + " ..... OK"] : []), ...(dayTitle ? ["> MODE JOUR J : " + dayTitle.toUpperCase()] : []), "> Calibrage des lasers ........ OK", "> Allumage de la piste LED ..... OK", "> Invitation détectée : " + CONFIG.prenom + ", 7 ans", "> Prêt. Appuie sur le bouton."];
 function runBoot(){
   const log = $("#bootlog"), bar = $("#bootbar");
   if (reduce) { log.textContent = lines.join("\n"); bar.style.width = "100%"; power.disabled = false; power.focus(); return; }
@@ -707,6 +814,10 @@ function runBoot(){
 }
 power.addEventListener("click", () => {
   startAudio();
+  if (!reduce) {
+    const warp = $("#warp"); warp.classList.add("go"); document.body.classList.add("arrive");
+    setTimeout(() => { warp.remove(); document.body.classList.remove("arrive"); }, 2300);
+  }
   boot.classList.add("off"); document.body.classList.remove("locked"); document.body.classList.add("live");
   setTimeout(() => boot.remove(), 750);
 });
@@ -734,9 +845,86 @@ $("#ics").addEventListener("click", () => {
   document.body.appendChild(a); a.click(); a.remove();
 });
 
+/* ---------- atelier « Fabrique ton robot » (design original) ---------- */
+const RB = {
+  couleur: { legend: "Couleur", opts: [["argent", "Argent", "#f2f5fb", "#7f8ca6"], ["or", "Or", "#ffe9a8", "#c08a28"], ["cyan", "Cyan", "#b4f4ff", "#1485b8"], ["magenta", "Magenta", "#ffc2f8", "#b8169f"], ["violet", "Violet", "#d6c4ff", "#5530cc"], ["vert", "Vert néon", "#d0ffda", "#1c9c4c"]] },
+  yeux:    { legend: "Yeux", opts: [["ronds", "Ronds"], ["coeurs", "Cœurs"], ["etoiles", "Étoiles"], ["pixels", "Pixels"]] },
+  bouche:  { legend: "Bouche", opts: [["sourire", "Sourire"], ["grille", "Haut-parleur"], ["o", "Oh !"], ["dents", "Dents"]] },
+  antennes:{ legend: "Antennes", opts: [["deux", "Deux"], ["une", "Une"], ["radar", "Radars"], ["aucune", "Aucune"]] },
+  lumiere: { legend: "Lumières", opts: [["cyan", "Cyan", "#38d9ff"], ["magenta", "Magenta", "#ff3df0"], ["jaune", "Jaune", "#ffe14d"], ["rouge", "Rouge", "#ff4d6a"]] }
+};
+const pick = (k, v) => RB[k].opts.find(o => o[0] === v) || RB[k].opts[0];
+let robot = Object.assign({ couleur: "argent", yeux: "ronds", bouche: "sourire", antennes: "deux", lumiere: "cyan" }, store.get("robot7") || {});
+for (const k in RB) robot[k] = pick(k, robot[k])[0];           // valeurs toujours issues des listes ci-dessus
+
+function robotSVG(c, uid){
+  const [, , c1, c2] = pick("couleur", c.couleur), L = pick("lumiere", c.lumiere)[2], g = "rbg" + uid;
+  const heart = (x, y) => `<path d="M${x} ${y + 9}c-9-6-14-11-14-17a7 7 0 0 1 14-3a7 7 0 0 1 14 3c0 6-5 11-14 17z" fill="${L}"/>`;
+  const star = (x, y) => { let pts = ""; for (let i = 0; i < 10; i++) { const a = Math.PI / 5 * i - Math.PI / 2, rr = i % 2 ? 5 : 12; pts += (x + Math.cos(a) * rr).toFixed(1) + "," + (y + Math.sin(a) * rr).toFixed(1) + " "; } return `<polygon points="${pts}" fill="${L}"/>`; };
+  const pix = (x, y) => [[-9, 4], [-4.5, -0.5], [0, -5], [4.5, -0.5], [9, 4]].map(([dx, dy]) => `<rect x="${x + dx - 2.5}" y="${y + dy - 2.5}" width="5" height="5" fill="${L}"/>`).join("");
+  const eyes = {
+    ronds: `<circle cx="78" cy="108" r="11" fill="${L}"/><circle cx="122" cy="108" r="11" fill="${L}"/><circle cx="82" cy="104" r="3.5" fill="#fff"/><circle cx="126" cy="104" r="3.5" fill="#fff"/>`,
+    coeurs: heart(78, 104) + heart(122, 104), etoiles: star(78, 108) + star(122, 108), pixels: pix(78, 108) + pix(122, 108)
+  }[c.yeux];
+  const mouth = {
+    sourire: `<path d="M82 132q18 14 36 0" fill="none" stroke="${L}" stroke-width="5" stroke-linecap="round"/>`,
+    grille: [0, 1, 2, 3, 4].map(i => `<rect x="${78 + i * 9.5}" y="128" width="5.5" height="13" rx="2" fill="${L}" opacity=".85"/>`).join(""),
+    o: `<circle cx="100" cy="136" r="8" fill="none" stroke="${L}" stroke-width="4"/>`,
+    dents: `<rect x="80" y="128" width="40" height="15" rx="4" fill="#fff"/><path d="M90 128v15M100 128v15M110 128v15M80 135.5h40" stroke="#0a0820" stroke-width="1.6"/>`
+  }[c.bouche];
+  const ant = {
+    deux: `<path d="M72 50 58 18M128 50l14-32" stroke="${c2}" stroke-width="5" stroke-linecap="round"/><circle class="ant" cx="58" cy="16" r="8" fill="${L}"/><circle class="ant" cx="142" cy="16" r="8" fill="${L}"/>`,
+    une: `<path d="M100 46V14" stroke="${c2}" stroke-width="5" stroke-linecap="round"/><circle class="ant" cx="100" cy="12" r="10" fill="${L}"/>`,
+    radar: `<path d="M10 92c-8 10-8 26 0 36M190 92c8 10 8 26 0 36" fill="none" stroke="${L}" stroke-width="4" stroke-linecap="round" class="ant"/><rect x="88" y="34" width="24" height="12" rx="4" fill="${c2}"/>`,
+    aucune: `<rect x="84" y="36" width="32" height="10" rx="5" fill="${c2}"/><circle class="ant" cx="100" cy="41" r="3" fill="${L}"/>`
+  }[c.antennes];
+  return `<svg class="robot-svg" viewBox="0 0 200 214" role="img" aria-label="Robot ${pick("couleur", c.couleur)[1]}, yeux ${pick("yeux", c.yeux)[1].toLowerCase()}">
+  <defs><linearGradient id="${g}" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+  ${ant}
+  <rect x="80" y="172" width="40" height="16" rx="4" fill="${c2}"/>
+  <rect x="48" y="184" width="104" height="28" rx="14" fill="url(#${g})" stroke="#0b0820" stroke-width="3"/>
+  <circle cx="86" cy="198" r="4" fill="${L}" class="ant"/><circle cx="100" cy="198" r="4" fill="#fff" opacity=".8"/><circle cx="114" cy="198" r="4" fill="${L}" class="ant"/>
+  <rect x="16" y="92" width="20" height="44" rx="8" fill="${c2}" stroke="#0b0820" stroke-width="3"/><rect x="164" y="92" width="20" height="44" rx="8" fill="${c2}" stroke="#0b0820" stroke-width="3"/>
+  <rect x="30" y="44" width="140" height="132" rx="44" fill="url(#${g})" stroke="#0b0820" stroke-width="3"/>
+  <rect x="50" y="54" width="54" height="9" rx="4.5" fill="#fff" opacity=".45"/>
+  <rect x="50" y="78" width="100" height="78" rx="24" fill="#0a0820" stroke="${L}" stroke-width="2" stroke-opacity=".6"/>
+  <g class="eyes" style="filter:drop-shadow(0 0 5px ${L})">${eyes}</g>
+  <circle cx="64" cy="134" r="6" fill="#ff3df0" opacity=".35"/><circle cx="136" cy="134" r="6" fill="#ff3df0" opacity=".35"/>
+  <g style="filter:drop-shadow(0 0 4px ${L})">${mouth}</g>
+</svg>`;
+}
+const robotDesc = c => "couleur " + pick("couleur", c.couleur)[1] + ", yeux " + pick("yeux", c.yeux)[1] + ", bouche " + pick("bouche", c.bouche)[1] + ", antennes " + pick("antennes", c.antennes)[1] + ", lumières " + pick("lumiere", c.lumiere)[1];
+function robotName(){ const n = (($("#form").elements.enfant.value || guest || "").trim()); txt("#rb-name", n ? "Le robot de " + n : "Ton robot"); }
+function renderRobot(){
+  $("#rb-svg").innerHTML = robotSVG(robot, "v");
+  $("#robot-field").value = robotDesc(robot);
+  store.set("robot7", robot);
+}
+{ const box = $("#rb-opts");
+  for (const k in RB) {
+    const fs = document.createElement("fieldset"), lg = document.createElement("legend"), chips = document.createElement("div");
+    lg.textContent = RB[k].legend; chips.className = "chips"; fs.append(lg, chips);
+    for (const o of RB[k].opts) {
+      const lab = document.createElement("label"), inp = document.createElement("input"), sp = document.createElement("span");
+      lab.className = "chip"; inp.type = "radio"; inp.name = "rb-" + k; inp.value = o[0]; inp.checked = robot[k] === o[0];
+      if (o[2]) { const dot = document.createElement("i"); dot.style.background = k === "couleur" ? "linear-gradient(135deg," + o[2] + "," + o[3] + ")" : o[2]; sp.appendChild(dot); }
+      sp.appendChild(document.createTextNode(o[1])); lab.append(inp, sp); chips.appendChild(lab);
+      inp.addEventListener("change", () => { robot[k] = o[0]; renderRobot(); });
+    }
+    box.appendChild(fs);
+  }
+  $("#rb-rand").addEventListener("click", () => {
+    for (const k in RB) { const o = RB[k].opts[Math.floor(Math.random() * RB[k].opts.length)]; robot[k] = o[0]; const inp = box.querySelector(`input[name="rb-${k}"][value="${o[0]}"]`); if (inp) inp.checked = true; }
+    renderRobot();
+  });
+}
+renderRobot();
+
 /* ---------- formulaire de réponse ---------- */
 const form = $("#form"), yesOnly = $("#yes-only"), err = $("#err"), tx = $("#tx"), done = $("#done");
 form.addEventListener("change", e => { if (e.target.name === "presence") yesOnly.hidden = e.target.value === "non"; });
+if (guest && !form.elements.enfant.value) form.elements.enfant.value = guest;
+form.elements.enfant.addEventListener("input", robotName); robotName();
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
 function showDone(r, fresh){
@@ -745,6 +933,9 @@ function showDone(r, fresh){
   txt("#done-t", oui ? "Message reçu" : "Réponse enregistrée");
   txt("#done-txt", oui ? r.enfant + " est sur la liste des danseurs ! Rendez-vous le " + longDate + " à " + hm(start) + "."
                        : "Dommage pour " + r.enfant + ", merci d'avoir prévenu " + CONFIG.prenom + " !");
+  const dr = $("#done-robot");
+  if (oui) { dr.innerHTML = robotSVG(robot, "d"); const cap = document.createElement("p"); cap.textContent = "Ton robot est prêt pour la piste !"; dr.appendChild(cap); }
+  dr.hidden = !oui;
   if (fresh && oui) burst();
 }
 form.addEventListener("submit", async e => {
