@@ -448,7 +448,8 @@ const CONFIG = {
   date: "2026-12-19T14:30",               // début de la fête (AAAA-MM-JJTHH:MM)
   fin: "17:00",                           // heure de fin
   lieu: "Chez Jules",
-  adresse: "Hauteville les dijon",
+  adresse: "Hauteville-lès-Dijon",           // ce qui s'affiche sur la page (la commune seulement)
+  plan: "MTIgcnVlIGRlcyBSaW90dGVzLCAyMTEyMSBIYXV0ZXZpbGxlLWxlcy1EaWpvbg==", // adresse complète pour le bouton « Ouvrir le plan », encodée pour ne pas apparaître en clair (base64)
   reponseAvant: "12 décembre",
   contactNom: "Les parents",
   contactTel: "",                         // laisse vide pour renvoyer au numéro indiqué sur l'invitation papier
@@ -485,7 +486,10 @@ txt("#i-quand", longDate); txt("#i-heure", horaires); txt("#i-lieu", CONFIG.lieu
 txt("#r-avant", CONFIG.reponseAvant); txt("#msg-l", "Un petit message pour " + CONFIG.prenom + " ?");
 const joindre = CONFIG.contactTel ? CONFIG.contactNom + " au " + CONFIG.contactTel : "nous au numéro indiqué sur l'invitation papier";
 txt("#ct", CONFIG.contactTel ? "Appelle " + joindre + "." : "Appelle-nous au numéro indiqué sur l'invitation papier.");
-$("#map").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.adresse);
+// l'adresse complète n'est décodée qu'au clic : elle n'apparaît ni sur la page ni au survol du bouton
+const mapBtn = $("#map");
+mapBtn.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.adresse);
+mapBtn.addEventListener("click", () => { try { mapBtn.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(atob(CONFIG.plan)); } catch(e){} setTimeout(() => { mapBtn.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.adresse); }, 0); });
 const fillList = (sel, arr) => { const ul = $(sel); arr.forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); }); };
 fillList("#i-prog", CONFIG.programme); fillList("#i-prev", CONFIG.aPrevoir);
 
