@@ -297,9 +297,46 @@ body.arrive .hero,body.arrive .top{animation:arrive 1s cubic-bezier(.2,.8,.2,1) 
 
 /* atelier robot */
 .robot .intro{max-width:46em;margin:-12px auto 30px;text-align:center;color:var(--dim)}
-.rb{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);max-width:1100px;margin:0 auto;align-items:center}
+.rb{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start;gap:clamp(20px,4vw,48px);max-width:1100px;margin:0 auto}
 .rb-view{display:grid;justify-items:center;gap:10px;padding:24px 10px;border-radius:18px;background:radial-gradient(ellipse at 50% 85%,#2b1270,#0a0820 70%);border:1px solid var(--line)}
-.rb-view .robot-svg{width:min(100%,300px)}
+#rb-svg{width:100%}
+.duo-svg{display:block;width:100%;height:auto;overflow:visible}
+.rb-view{position:sticky;top:80px}
+.rb-note{margin:0;font-size:13px;color:var(--dim);text-align:center}
+.rb-group{margin:6px 0 -6px;font:900 18px "Orbitron",sans-serif;color:#fff;text-shadow:0 0 10px var(--mag)}
+.rb-text input{text-transform:uppercase;font-family:"Share Tech Mono",monospace;letter-spacing:.08em}
+.duo-svg .ptri{fill:#0e0a2c;stroke:#3b31a0;stroke-width:1.2;transition:fill .25s}
+.dancer,.dancer .head{transform-box:fill-box;transform-origin:50% 100%}
+.arm{transform-box:fill-box}.arm.l{transform-origin:100% 0}.arm.r{transform-origin:0 0}
+.bob{animation:dbob .975s ease-in-out infinite}
+@keyframes dbob{25%{transform:translateY(-5px) rotate(-2deg)}75%{transform:translateY(-5px) rotate(2deg)}}
+.nod .head{transform-origin:50% 90%;animation:dnod .49s ease-in-out infinite alternate}
+@keyframes dnod{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(5px)}}
+.raise .arm.l{animation:draiseL .975s ease-in-out infinite alternate}.raise .arm.r{animation:draiseR .975s ease-in-out infinite alternate}
+@keyframes draiseL{from{transform:rotate(-6deg)}to{transform:rotate(12deg)}}
+@keyframes draiseR{from{transform:rotate(6deg)}to{transform:rotate(-12deg)}}
+.robotic .arm.l{animation:drobL 1.95s steps(1) infinite}.robotic .arm.r{animation:drobR 1.95s steps(1) infinite}
+.robotic .head{transform-origin:50% 90%;animation:drobH 1.95s steps(1) infinite}
+@keyframes drobL{25%{transform:rotate(-50deg)}50%{transform:rotate(18deg)}75%{transform:rotate(-28deg)}}
+@keyframes drobR{25%{transform:rotate(28deg)}50%{transform:rotate(-18deg)}75%{transform:rotate(50deg)}}
+@keyframes drobH{25%{transform:rotate(-8deg)}50%{transform:translateX(6px)}75%{transform:rotate(8deg)}}
+.choreo{animation:dchoreo 3.9s ease-in-out infinite}
+@keyframes dchoreo{12%{transform:translateX(-16px) rotate(-6deg)}25%{transform:translateX(16px) rotate(6deg)}37%{transform:translateY(-20px)}50%{transform:none}62%{transform:scaleX(-1)}75%{transform:none}87%{transform:translateY(-10px) rotate(360deg)}}
+.sweep{animation:dsweep 2.6s ease-in-out infinite}
+@keyframes dsweep{0%{transform:translateX(-160px) skewX(-20deg)}60%,100%{transform:translateX(220px) skewX(-20deg)}}
+.ticker{animation:dtick 5s linear infinite}
+@keyframes dtick{from{transform:translateX(95px)}to{transform:translateX(calc(-1 * var(--w)))}}
+.ball{transform-box:view-box;animation:dspin 6s linear infinite}
+@keyframes dspin{to{transform:rotate(360deg)}}
+.spot{animation:dspot 2.4s linear infinite}
+@keyframes dspot{25%{transform:translate(40px,30px)}50%{transform:translate(0,60px)}75%{transform:translate(-40px,30px)}}
+.tronfloor{animation:dtron 1s linear infinite}
+@keyframes dtron{to{transform:translateY(16px)}}
+.flick{animation:dflick 1s steps(2) infinite}
+@keyframes dflick{50%{opacity:.5}}
+.crown{transform-box:fill-box;transform-origin:50% 100%;animation:dcrown 1.95s ease-in-out infinite}
+@keyframes dcrown{50%{transform:rotate(-5deg) translateY(-3px)}}
+@media (max-width:900px){.rb-view{position:sticky;top:62px;z-index:3;padding:4px 4px 0;box-shadow:0 10px 24px rgba(0,0,0,.6)}.rb-view .rb-name,.rb-view .rb-note{display:none}}
 .rb-name{margin:0;font:800 18px "Orbitron",sans-serif;color:#fff;text-shadow:0 0 12px var(--mag);text-align:center}
 .rb-ctrl{display:grid;gap:22px}
 #rb-opts{display:grid;gap:20px}
@@ -321,19 +358,14 @@ body.arrive .hero,body.arrive .top{animation:arrive 1s cubic-bezier(.2,.8,.2,1) 
 @keyframes eqm{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
 .robot-svg .spk{animation:spk 1.6s ease-in-out var(--d) infinite}
 @keyframes spk{50%{opacity:.15}}
-.rb-view{position:relative;overflow:hidden;isolation:isolate}
-.rb-view::before{content:"";position:absolute;left:50%;bottom:-6%;width:120%;aspect-ratio:1.15;transform:translateX(-50%);z-index:-1;opacity:.5;
-  background:conic-gradient(from 150deg at 50% 0,transparent 0 0deg,rgba(56,217,255,.35) 0 60deg,transparent 0);
-  clip-path:polygon(50% 0,100% 100%,0 100%);
-  -webkit-mask:repeating-linear-gradient(60deg,#000 0 2px,transparent 2px 34px),repeating-linear-gradient(-60deg,#000 0 2px,transparent 2px 34px),repeating-linear-gradient(0deg,#000 0 2px,transparent 2px 29.4px);
-  mask:repeating-linear-gradient(60deg,#000 0 2px,transparent 2px 34px),repeating-linear-gradient(-60deg,#000 0 2px,transparent 2px 34px),repeating-linear-gradient(0deg,#000 0 2px,transparent 2px 29.4px)}
+.rb-view{overflow:hidden;isolation:isolate}
+
 @keyframes antp{to{opacity:.3}}
-body.playing .rb-view .robot-svg,body.playing .done-robot .robot-svg{animation:bob .975s ease-in-out infinite}
 @keyframes bob{25%{transform:translateY(-6px) rotate(-3deg)}75%{transform:translateY(-6px) rotate(3deg)}}
 .done-robot{display:grid;justify-items:center;gap:6px}
-.done-robot .robot-svg{width:150px}
+.done-robot .duo-svg{width:min(100%,420px)}
 .done-robot p{margin:0;font-size:14px;color:var(--dim)}
-@media (max-width:900px){.rb{grid-template-columns:1fr}.rb-view .robot-svg{width:min(70vw,260px)}}
+@media (max-width:900px){.rb{grid-template-columns:1fr}}
 
 @media (max-width:900px){.stage{grid-template-columns:1fr}.hero .logo-stack{margin:0 auto -10px;width:min(62vw,240px)}}
 @media (max-width:600px){.vinyl{width:min(70vw,260px)}.pyr{padding:10px 4px 0}.shot .ph{aspect-ratio:4/3}}
@@ -474,9 +506,9 @@ body.playing .rb-view .robot-svg,body.playing .done-robot .robot-svg{animation:b
 
   <section id="robot" class="band robot">
     <h2>Fabrique ton robot</h2>
-    <p class="intro">Finition chrome ou or, yeux LED, casque de DJ… Crée ton robot de soirée électro : il sera envoyé avec ta réponse et dansera avec toi sur la piste !</p>
+    <p class="intro">Crée ton robot de soirée électro : il montera sur scène à côté de celui de Jules, sera envoyé avec ta réponse… et dansera avec toi sur la piste !</p>
     <div class="rb">
-      <div class="rb-view"><div id="rb-svg"></div><p class="rb-name" id="rb-name">Ton robot</p></div>
+      <div class="rb-view"><div id="rb-svg"></div><p class="rb-name" id="rb-name">Jules & toi : le nouveau duo de la piste !</p><p class="rb-note">Le robot de Jules porte son édition anniversaire : couronne « 7 », étoiles… Elle change à chaque visite !</p></div>
       <div class="rb-ctrl">
         <div id="rb-opts"></div>
         <div class="rb-actions"><button class="btn ghost" type="button" id="rb-rand">Surprise !</button><a class="btn ghost" href="#reponse">Répondre avec mon robot</a></div>
@@ -633,6 +665,7 @@ const floor = $("#floor"), tiles = [];
 for (let i = 0; i < 36; i++) { const t = document.createElement("b"); floor.appendChild(t); tiles.push(t); }
 function flashFloor(){
   if (typeof pyramidBeat === "function") pyramidBeat();
+  if (typeof stageBeat === "function") stageBeat();
   tiles.forEach(t => t.className = "");
   for (let k = 0; k < 7; k++) tiles[Math.floor(Math.random() * tiles.length)].className = "cmv"[Math.floor(Math.random() * 3)];
 }
@@ -876,10 +909,15 @@ const RB = {
   bouche:  { legend: "Bouche LED", opts: [["egaliseur", "Égaliseur"], ["sourire", "Sourire"], ["o", "Oh !"], ["onde", "Onde"]] },
   antennes:{ legend: "Sur la tête", opts: [["casque", "Casque DJ"], ["deux", "Deux antennes"], ["une", "Une antenne"], ["aucune", "Rien"]] },
   tenue:   { legend: "Tenue", opts: [["cuir", "Blouson cuir"], ["paillettes", "Paillettes"], ["neon", "Lignes néon"]] },
+  gants:   { legend: "Gants", opts: [["aucun", "Sans"], ["argent", "Argent", "#dfe5ef"], ["or", "Or", "#e8bb4f"]] },
+  bras:    { legend: "Bras", opts: [["bas", "Le long du corps"], ["leves", "Levés vers le public"]] },
+  danse:   { legend: "Danse", opts: [["balance", "Balancement"], ["tete", "Hochement DJ"], ["robot", "Robot saccadé"], ["choree", "Chorégraphie"]] },
+  ambiance:{ legend: "Ambiance de la scène", opts: [["pyramide", "Pyramide"], ["rouge", "Rouge LED"], ["disco", "Disco"], ["tron", "Tron"], ["orargent", "Or et argent"]] },
+  reflet:  { legend: "Reflet laser sur le métal", opts: [["oui", "Oui"], ["non", "Non"]] },
   lumiere: { legend: "Couleur des LED", opts: [["cyan", "Cyan", "#38d9ff"], ["magenta", "Magenta", "#ff3df0"], ["jaune", "Jaune", "#ffd84d"], ["blanc", "Blanc", "#f4f7ff"]] }
 };
 const pick = (k, v) => RB[k].opts.find(o => o[0] === v) || RB[k].opts[0];
-let robot = Object.assign({ couleur: "argent", yeux: "ronds", bouche: "egaliseur", antennes: "casque", tenue: "cuir", lumiere: "cyan" }, store.get("robot7") || {});
+let robot = Object.assign({ couleur: "or", yeux: "coeurs", bouche: "egaliseur", antennes: "casque", tenue: "paillettes", lumiere: "magenta", gants: "or", bras: "leves", danse: "balance", ambiance: "pyramide", reflet: "oui" }, store.get("robot7") || {});
 for (const k in RB) robot[k] = pick(k, robot[k])[0];           // valeurs toujours issues des listes ci-dessus
 
 /* matrices LED (X = allumé) */
@@ -950,15 +988,97 @@ function robotSVG(c, uid){
   ${top}
 </svg>`;
 }
-const robotDesc = c => "finition " + pick("couleur", c.couleur)[1] + ", yeux " + pick("yeux", c.yeux)[1] + ", bouche " + pick("bouche", c.bouche)[1] + ", tête " + pick("antennes", c.antennes)[1] + ", tenue " + pick("tenue", c.tenue)[1] + ", LED " + pick("lumiere", c.lumiere)[1];
-function robotName(){ const n = (($("#form").elements.enfant.value || guest || "").trim()); txt("#rb-name", n ? "Le robot " + (/^[aeiouyhàâäéèêëîïôöùûü]/i.test(n) ? "d'" : "de ") + n : "Ton robot"); }
+/* ---------- robot complet (bras, gants, bandeau LED, reflet, couronne) ---------- */
+const escXML = t => String(t).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+const LEDHEX = c => pick("lumiere", c.lumiere)[2];
+let uidN = 0;
+function bot(cfg, o){
+  const uid = "b" + (uidN++), L = LEDHEX(cfg);
+  const glove = cfg.gants === "or" ? ["#fff4c7", "#e8bb4f", "#8c5c13"] : cfg.gants === "argent" ? ["#ffffff", "#c9d1de", "#6f7a92"] : ["#2b2b33", "#16161c", "#050507"];
+  let inner = robotSVG(cfg, uid).replace('<svg class="robot-svg"', '<svg class="robot-svg" x="0" y="0" width="200" height="226"');
+  const extraHead = (cfg.reflet === "oui" ? `<clipPath id="sw${uid}"><rect x="30" y="44" width="140" height="132" rx="44"/></clipPath><g clip-path="url(#sw${uid})"><rect class="sweep" x="0" y="30" width="24" height="170" fill="#fff" opacity=".5" transform="skewX(-20)"/></g>` : "")
+    + (o.crown ? `<defs><linearGradient id="cr${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6c9"/><stop offset=".5" stop-color="#f2c14e"/><stop offset="1" stop-color="#9a6410"/></linearGradient></defs>
+      <g class="crown"><path d="M62 44 68 6 86 26 100 0 114 26 132 6 138 44Z" fill="url(#cr${uid})" stroke="#5a3a00" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="68" cy="6" r="4" fill="#ff3df0"/><circle cx="132" cy="6" r="4" fill="#38d9ff"/><circle cx="100" cy="0" r="4" fill="#fff"/>
+      <circle cx="100" cy="30" r="11" fill="#0a0820" stroke="#ff3df0" stroke-width="2.5"/><text x="100" y="35.5" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="15" fill="#fff">7</text></g>
+      ${[[18, 30], [182, 36], [30, 2], [170, 0], [6, 70], [194, 74]].map(([x, y], i) => `<path class="spk" style="--d:${i * .27}s" d="M${x} ${y - 7}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${i % 2 ? "#ffd84d" : "#fff"}"/>`).join("")}` : "");
+  inner = inner.replace(/(<path d="M30 226c2-26[\s\S]*?<rect x="82" y="170"[^>]*\/>)/, '$1<g class="head">').replace(/<\/svg>\s*$/, extraHead + '</g></svg>');
+  const up = cfg.bras === "leves";
+  const arm = (side) => { const sx = side < 0 ? 50 : 150, ex = side < 0 ? (up ? -8 : 6) : (up ? 208 : 194), ey = up ? 128 : 222, hx = side < 0 ? (up ? -10 : 4) : (up ? 210 : 196), hy = up ? 122 : 226;
+    return `<g class="arm ${side < 0 ? "l" : "r"}"><path d="M${sx} 204 L${ex} ${ey}" stroke="#1d1d25" stroke-width="17" stroke-linecap="round"/><path d="M${sx} 204 L${ex} ${ey}" stroke="#3d3d48" stroke-width="2"/>
+      <circle cx="${hx}" cy="${hy}" r="13" fill="url(#gl${uid})" stroke="#000" stroke-width="2"/></g>`; };
+  const txtLed = (o.text || "").trim();
+  const chest = txtLed ? `<clipPath id="cl${uid}"><rect x="54" y="196" width="92" height="22" rx="4"/></clipPath>
+    <rect x="54" y="196" width="92" height="22" rx="4" fill="#050409" stroke="#555" stroke-width="1.5"/>
+    <g clip-path="url(#cl${uid})"><text class="ticker" x="54" y="212" font-family="Share Tech Mono, monospace" font-size="16" font-weight="700" letter-spacing="1.5" fill="${L}" style="--w:${Math.max(60, txtLed.length * 10.5)}px">${escXML(txtLed)} ★ </text></g>` : "";
+  const dance = { balance: "bob", tete: "nod", robot: "robotic", choree: "choreo raise" }[cfg.danse] || "bob";
+  return `<g transform="translate(${o.x} ${o.y}) scale(${o.s})"><g class="dancer ${dance}${up ? " raise" : ""}">
+    <defs><linearGradient id="gl${uid}" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${glove[0]}"/><stop offset=".5" stop-color="${glove[1]}"/><stop offset="1" stop-color="${glove[2]}"/></linearGradient></defs>
+    ${inner}${arm(-1)}${arm(1)}${chest}</g></g>`;
+}
+
+/* ---------- scène : duo Jules + invité ---------- */
+const PYR = (() => { let t = ""; const N = 7, h = 36, w = h * 1.155, top = 8, W = 600;
+  for (let r = 0; r < N; r++) { const n = 2 * r + 1, x0 = W / 2 - (r + 1) * w / 2;
+    for (let i = 0; i < n; i++) { const up = i % 2 === 0, x = x0 + i * w / 2, y0 = top + r * h;
+      const pts = up ? [[x + w / 2, y0], [x, y0 + h], [x + w, y0 + h]] : [[x, y0], [x + w, y0], [x + w / 2, y0 + h]];
+      t += `<polygon class="ptri" data-r="${r}" data-i="${i}" points="${pts.map(q => q.map(v => v.toFixed(1)).join(",")).join(" ")}"/>`; } }
+  return t; })();
+function ambianceBG(a){
+  const beams = (cols, op) => cols.map(([ang, c], i) => `<rect x="298" y="-80" width="4" height="420" fill="${c}" opacity="${op}" transform="rotate(${ang} 300 330)"><animateTransform attributeName="transform" type="rotate" values="${ang} 300 330;${-ang} 300 330;${ang} 300 330" dur="${5 + i}s" repeatCount="indefinite"/></rect>`).join("");
+  if (a === "rouge") return `<rect width="600" height="330" fill="#2a0008" opacity=".55"/>` + beams([[-40, "#ff3b4e"], [-15, "#ff3b4e"], [15, "#ff3b4e"], [40, "#ff3b4e"]], .45);
+  if (a === "disco") return `<g class="ball" style="transform-origin:300px 40px">${Array.from({ length: 36 }, (_, i) => `<rect x="${273 + (i % 6) * 9}" y="${13 + Math.floor(i / 6) * 9}" width="8" height="8" fill="${["#fff", "#cfd6e4", "#8b96ad", "#e9f6ff"][i % 4]}"/>`).join("")}</g><line x1="300" y1="0" x2="300" y2="13" stroke="#999"/>`
+    + Array.from({ length: 18 }, (_, i) => `<circle class="spot" style="animation-delay:${-i * .21}s" cx="${40 + i * 30}" cy="${80 + (i % 4) * 34}" r="3.5" fill="${["#fff", "#ff3df0", "#38d9ff"][i % 3]}" opacity=".85"/>`).join("");
+  if (a === "tron") return `<g opacity=".75"><g class="tronfloor">${Array.from({ length: 9 }, (_, i) => `<line x1="0" x2="600" y1="${200 + i * 16}" y2="${200 + i * 16}" stroke="#38d9ff"/>`).join("")}</g>${Array.from({ length: 17 }, (_, i) => `<line x1="${300 + (i - 8) * 14}" y1="200" x2="${300 + (i - 8) * 90}" y2="340" stroke="#ff3df0"/>`).join("")}</g>`;
+  if (a === "orargent") return `<defs><radialGradient id="goldglow"><stop offset="0" stop-color="#ffe08a" stop-opacity=".55"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient></defs><ellipse cx="300" cy="170" rx="300" ry="170" fill="url(#goldglow)"/>`
+    + Array.from({ length: 16 }, (_, i) => `<path class="spk" style="--d:${i * .19}s" d="M${30 + i * 36} ${30 + (i * 53) % 150}l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="${i % 2 ? "#ffd84d" : "#fff"}"/>`).join("");
+  return beams([[-50, "#7b4dff"], [-22, "#38d9ff"], [22, "#ff3df0"], [50, "#38d9ff"]], .32) + `<g class="stage-pyr">${PYR}</g>`;
+}
+const JULES_EDITIONS = [
+  { couleur: "or", yeux: "etoiles", bouche: "egaliseur", antennes: "casque", tenue: "paillettes", lumiere: "blanc", gants: "argent" },
+  { couleur: "argent", yeux: "coeurs", bouche: "egaliseur", antennes: "casque", tenue: "cuir", lumiere: "magenta", gants: "or" },
+  { couleur: "noir", yeux: "joie", bouche: "egaliseur", antennes: "casque", tenue: "neon", lumiere: "jaune", gants: "or" },
+  { couleur: "argent", yeux: "etoiles", bouche: "sourire", antennes: "aucune", tenue: "paillettes", lumiere: "cyan", gants: "or" },
+  { couleur: "noir", yeux: "coeurs", bouche: "egaliseur", antennes: "aucune", tenue: "paillettes", lumiere: "magenta", gants: "or" }
+];
+// édition anniversaire de Jules : tirée au hasard à chaque visite, avec des éléments exclusifs (couronne « 7 », étoiles, reflet, mains levées)
+const julesBot = Object.assign({}, JULES_EDITIONS[Math.floor(Math.random() * JULES_EDITIONS.length)], { bras: "leves", danse: "tete", reflet: "oui" });
+function duoScene(c, guestName, uid){
+  const name = (guestName || "").trim();
+  const tag = (x, t, col) => `<text x="${x}" y="294" text-anchor="middle" font-family="Orbitron, sans-serif" font-weight="900" font-size="17" fill="#fff" style="filter:drop-shadow(0 0 5px ${col})">${escXML(t)}</text>`;
+  return `<svg class="duo-svg" viewBox="0 0 600 330" role="img" aria-label="Le robot de Jules et ton robot sur scène">
+    ${ambianceBG(c.ambiance)}
+    ${bot(julesBot, { x: 92, y: 74, s: .74, crown: true, text: CONFIG.prenom.toUpperCase() + " 7 ANS" })}
+    ${bot(c, { x: 360, y: 74, s: .74, text: c.texte || (name ? name.toUpperCase() : "") })}
+    <rect x="70" y="250" width="460" height="64" rx="8" fill="#0a0820" stroke="#38d9ff" stroke-width="2.5"/>
+    <rect x="270" y="260" width="60" height="6" rx="3" fill="#ff3df0" class="flick"/>
+    ${tag(185, CONFIG.prenom.toUpperCase() + " ★", "#ffd84d")}${tag(450, name ? name.toUpperCase() : "TOI", "#ff3df0")}
+  </svg>`;
+}
+function stageBeat(){
+  const tris = document.querySelectorAll("#rb-svg .stage-pyr polygon"); if (!tris.length) return;
+  stageBeat.n = (stageBeat.n || 0) + 1; const n = stageBeat.n, mode = Math.floor(n / 8) % 4, k = n % 8, col = ["#38d9ff", "#ff3df0", "#7b4dff", "#ffffff", "#ffd84d"][Math.floor(n / 8) % 5];
+  tris.forEach(t => { const rr = +t.dataset.r, i = +t.dataset.i; let on;
+    if (mode === 0) on = rr === k % 7; else if (mode === 1) on = Math.abs(i - rr) % 3 === k % 3; else if (mode === 2) on = Math.random() < .3; else on = (i % 2 === 0) === (k % 2 === 0);
+    t.style.fill = on ? col : ""; t.style.stroke = on ? "#fff" : ""; });
+}
+
+const robotDesc = c => "finition " + pick("couleur", c.couleur)[1] + ", yeux " + pick("yeux", c.yeux)[1] + ", bouche " + pick("bouche", c.bouche)[1] + ", tête " + pick("antennes", c.antennes)[1] + ", tenue " + pick("tenue", c.tenue)[1] + ", LED " + pick("lumiere", c.lumiere)[1] + ", gants " + pick("gants", c.gants)[1] + ", bras " + pick("bras", c.bras)[1] + ", danse " + pick("danse", c.danse)[1] + ", ambiance " + pick("ambiance", c.ambiance)[1] + ", reflet " + pick("reflet", c.reflet)[1] + (c.texte ? ", texte LED « " + c.texte + " »" : "");
+function robotName(){ const n = (($("#form").elements.enfant.value || guest || "").trim()); txt("#rb-name", (n ? CONFIG.prenom + " & " + n : CONFIG.prenom + " & toi") + " : le nouveau duo de la piste !"); if (typeof renderRobot === "function" && $("#rb-svg").firstChild) renderRobot(); }
+const cleanLed = t => String(t || "").toUpperCase().replace(/[^A-Z0-9À-ÖØ-Ý ★!?'.\-]/g, "").slice(0, 14);
+robot.texte = cleanLed(robot.texte);
+const guestName = () => (($("#form").elements.enfant.value || guest || "").trim());
 function renderRobot(){
-  $("#rb-svg").innerHTML = robotSVG(robot, "v");
+  $("#rb-svg").innerHTML = duoScene(robot, guestName(), "v");
   $("#robot-field").value = robotDesc(robot);
   store.set("robot7", robot);
 }
 { const box = $("#rb-opts");
-  for (const k in RB) {
+  const GROUPS = [["Le robot", ["couleur", "yeux", "bouche", "antennes", "tenue", "lumiere", "gants"]], ["Sur scène", ["bras", "danse", "ambiance", "reflet"]]];
+  const head = t => { const h = document.createElement("h3"); h.className = "rb-group"; h.textContent = t; box.appendChild(h); };
+  for (const [gTitle, keys] of GROUPS) {
+  head(gTitle);
+  for (const k of keys) {
     const fs = document.createElement("fieldset"), lg = document.createElement("legend"), chips = document.createElement("div");
     lg.textContent = RB[k].legend; chips.className = "chips"; fs.append(lg, chips);
     for (const o of RB[k].opts) {
@@ -970,8 +1090,15 @@ function renderRobot(){
     }
     box.appendChild(fs);
   }
+  if (gTitle === "Sur scène") {
+    const lab = document.createElement("label"), sp = document.createElement("span"), inp = document.createElement("input");
+    lab.className = "fld rb-text"; sp.textContent = "Texte LED sur le torse (14 caractères)"; inp.type = "text"; inp.id = "rb-texte"; inp.maxLength = 14; inp.placeholder = "Ex. DANSE ! ou ton prénom"; inp.value = robot.texte || "";
+    inp.addEventListener("input", () => { robot.texte = cleanLed(inp.value); renderRobot(); });
+    lab.append(sp, inp); box.appendChild(lab);
+  }
+  }
   $("#rb-rand").addEventListener("click", () => {
-    for (const k in RB) { const o = RB[k].opts[Math.floor(Math.random() * RB[k].opts.length)]; robot[k] = o[0]; const inp = box.querySelector(`input[name="rb-${k}"][value="${o[0]}"]`); if (inp) inp.checked = true; }
+    for (const k in RB) { if (k === "reflet") continue; const o = RB[k].opts[Math.floor(Math.random() * RB[k].opts.length)]; robot[k] = o[0]; const inp = box.querySelector(`input[name="rb-${k}"][value="${o[0]}"]`); if (inp) inp.checked = true; }
     renderRobot();
   });
 }
@@ -991,7 +1118,7 @@ function showDone(r, fresh){
   txt("#done-txt", oui ? r.enfant + " est sur la liste des danseurs ! Rendez-vous le " + longDate + " à " + hm(start) + "."
                        : "Dommage pour " + r.enfant + ", merci d'avoir prévenu " + CONFIG.prenom + " !");
   const dr = $("#done-robot");
-  if (oui) { dr.innerHTML = robotSVG(robot, "d"); const cap = document.createElement("p"); cap.textContent = "Ton robot est prêt pour la piste !"; dr.appendChild(cap); }
+  if (oui) { dr.innerHTML = duoScene(robot, r.enfant, "d"); const cap = document.createElement("p"); cap.textContent = CONFIG.prenom + " & " + r.enfant + " : le nouveau duo de la piste !"; dr.appendChild(cap); }
   dr.hidden = !oui;
   if (fresh && oui) burst();
 }
