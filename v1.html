@@ -397,7 +397,7 @@ function startAudio(){
     try {
       actx = new (window.AudioContext || window.webkitAudioContext)();
       const src = actx.createMediaElementSource(audio);
-      an = actx.createAnalyser(); an.fftSize = 128; an.smoothingTimeConstant = .78;
+      an = actx.createAnalyser(); an.fftSize = 128; an.smoothingTimeConstant = .78; an.minDecibels = -85; an.maxDecibels = -12;  // plage élargie : les basses ne saturent plus
       gain = actx.createGain(); gain.gain.value = 0;
       src.connect(an); an.connect(gain); gain.connect(actx.destination);
       freq = new Uint8Array(an.frequencyBinCount);
@@ -423,16 +423,21 @@ document.addEventListener("visibilitychange", () => {
 });
 
 /* ---------- boucle d'animation ---------- */
-let lastBeat = 0, prevB = 0, avgBass = .3;
+let lastBeat = 0, prevB = 0, avgBass = .3, varBass = .002;
 function frame(t){
   let b = 0;
   if (an && playing) an.getByteFrequencyData(freq);
   if (an && playing && freq.some(v => v > 0)) {
     const bass = (freq[1] + freq[2] + freq[3] + freq[4]) / 1020;
-    avgBass = avgBass * .96 + bass * .04;
-    b = Math.max(0, Math.min(1, (bass - avgBass * .85) * 4));
+    const dev = bass - avgBass;
+    avgBass += dev * .04; varBass = varBass * .96 + dev * dev * .04;
+    const sd = Math.sqrt(varBass);
+    b = Math.max(0, Math.min(1, .25 + dev / (sd * 3 + .02)));
     for (let i = 0; i < NB; i++) { const v = freq[Math.floor(2 + i * (freq.length - 10) / NB)] / 255; bars[i].style.transform = "scaleY(" + Math.max(.05, v * v * 1.1).toFixed(3) + ")"; }
-    if (bass > avgBass * 1.18 && t - lastBeat > 280) { lastBeat = t; flashFloor(); }
+    // temps détecté = pic de basses nettement au-dessus de la moyenne récente (relatif aux variations du morceau)
+    if (dev > Math.max(.02, sd * 1.1) && t - lastBeat > 280) { lastBeat = t; flashFloor(); }
+    // filet de sécurité : jamais plus de 2 temps sans animation, même sur un passage très régulier
+    else if (t - lastBeat > 2 * 60000 / CONFIG.bpm) { lastBeat = t; flashFloor(); }
   } else {
     const per = 60000 / CONFIG.bpm, ph = (t % per) / per, amp = playing ? 1 : .45;
     b = Math.pow(1 - ph, 3) * amp;
